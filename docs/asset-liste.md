@@ -6,7 +6,7 @@ Alle viste projekter og filmstills kommer fra Tobias' materialer eller hans aktu
 
 | Fil i `assets/` | Kilde | Anvendelse |
 | --- | --- | --- |
-| `models/camera_obj_web.glb` | Downloads/camera_obj_web.glb, leveret af Tobias | Tidligere webmodel, bevaret men ikke længere indlæst af introen |
+| `models/camera_obj_web.glb` | Downloads/camera_obj_web.glb, leveret af Tobias | Aktiv kameramodel igen; uændret original, ca. 1,17 MB |
 | `images/camera-front.webp` | Billedlag i Figma, kameraindgang 1:8 | Tidligere loading/fallback; arkiveret og ikke længere brugt i introen |
 | `images/camera-front-mobile.webp` | Billedlag i Figma, kameraindgang 1:279 | Tidligere mobil-fallback; bevaret og ikke længere vist |
 | `images/hero-poster.webp` | Heroens stillbillede i Figma 1:286 | Hero uden bevægelse og demoreel-poster |
@@ -46,11 +46,15 @@ Alle tre er leveret af Tobias og åbnet i browser uden login den 10. december 20
 - Kameraets oprindelige ophav/licens skal bekræftes før offentlig brug. GLB-metadata giver ikke en tilstrækkelig licensangivelse.
 - Undertekster eller en korrekt gennemgået transskription mangler til væsentlig tale. Der er ikke genereret fiktive replikker.
 - Et rigtigt portræt kan erstatte den midlertidige silhuet.
-- Kontaktmail og konkret individuel rolle i to cases mangler som indholdsoplysninger, ikke som billedfiler.
+- Konkret individuel rolle i to cases mangler som indholdsoplysning. Kontaktmailen er nu bekræftet og indsat.
 - Den lokale demo-webudgave er under 100 MB. Ingen rå kildevideo eller Premiere-/Blender-kilder skal pushes. Originalerne ligger fortsat i Downloads.
 
 ## Opfølgning: EOS R8 og video på siden
 
-Aktiv kameramodel: `models/eos-r8-web.glb`, en særskilt 8,94 MB webudgave af Tobias' nye `Downloads/EOSR8.obj` (28,82 MB). Originalen er bevaret. Den refererede `EOSR8.mtl` var ikke tilgængelig, så et mørkt materiale er sat på. Modellen har objektivdæksel og en let ujævn scannet overflade. Intet tidligere Figma-kamerabillede indlæses som loading/fallback. `images/favicon.svg` er et enkelt mærke i portfolioens eksisterende farver og erstatter det gamle kameraikon.
+Tidligere forsøg, nu inaktivt: `models/eos-r8-web.glb`, en særskilt 8,94 MB webudgave af Tobias' nye `Downloads/EOSR8.obj` (28,82 MB). Originalen er bevaret. Den refererede `EOSR8.mtl` var ikke tilgængelig, så et mørkt materiale er sat på. Modellen har objektivdæksel og en let ujævn scannet overflade. Intet tidligere Figma-kamerabillede indlæses som loading/fallback. `images/favicon.svg` er et enkelt mærke i portfolioens eksisterende farver og erstatter det gamle kameraikon.
 
 De to casefilm bruger nu `youtube-nocookie.com/embed/…` på selve hjemmesiden. Demoreelen er fortsat den lokale MP4. De tidligere eksterne videolinks i sidernes UI er fjernet.
+
+## Aktuelt: oprindeligt kamera med diskret struktur
+
+`models/camera_obj_web.glb` er igen aktiv. En 256 × 256 bump-tekstur genereres med canvas i `js/camera-materials.js` og anvendes på `cameraBody` via de eksisterende UV-koordinater. Den kræver ingen ekstra billeddownload og påvirker kun overfladens lys, ikke farve, form eller objektiv. EOS R8-filerne er bevaret men bruges ikke af introen.

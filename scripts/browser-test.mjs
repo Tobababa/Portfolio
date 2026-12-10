@@ -57,6 +57,12 @@ try {
       assert.equal(result.images, true, `Billedfejl: ${file}`);
       assert.equal(result.h1, 1);
       assert.equal(result.language, "da");
+      if (["om-mig.html", "kontakt.html"].includes(file)) {
+        assert.equal(
+          await page.getByRole("link", { name: "toa004@edu.zealand.dk", exact: true }).getAttribute("href"),
+          "mailto:toa004@edu.zealand.dk",
+        );
+      }
       report.pages.push({ file, width, ...result });
       if ([390, 1440].includes(width))
         await page.screenshot({
@@ -81,7 +87,10 @@ try {
   }
   await page.goto(base + "/");
   assert.equal(await page.locator("iframe.video-embed").count(), 1);
-  assert.equal(await page.locator('a[href*="youtube"], a[href*="youtu.be"]').count(), 0);
+  assert.equal(
+    await page.locator('a[href*="youtube"], a[href*="youtu.be"]').count(),
+    0,
+  );
   const video = page.locator("video[controls]");
   await video.evaluate(
     (v) =>
@@ -134,8 +143,14 @@ try {
     watch(p);
     await p.goto(base + "/");
     await p.locator('.camera-intro[data-state="ready"]').waitFor();
-    assert.equal((await p.locator(".record-button").innerText()).trim(), "Åbn portfolio");
-    assert.equal(await p.locator(".camera-intro img, .camera-fallback").count(), 0);
+    assert.equal(
+      (await p.locator(".record-button").innerText()).trim(),
+      "Åbn portfolio",
+    );
+    assert.equal(
+      await p.locator(".camera-intro img, .camera-fallback").count(),
+      0,
+    );
     await p.waitForTimeout(350);
     assert.equal(
       await p.locator("#site-content").evaluate((el) => el.inert),
@@ -201,9 +216,9 @@ try {
     const p = await ctx.newPage();
     p.on("pageerror", (e) => errors.push(e.message));
     if (mode === "failure")
-      await p.route("**/eos-r8-web.glb", (r) => r.abort());
+      await p.route("**/camera_obj_web.glb", (r) => r.abort());
     if (mode === "loading")
-      await p.route("**/eos-r8-web.glb", async (r) => {
+      await p.route("**/camera_obj_web.glb", async (r) => {
         await new Promise((resolve) => setTimeout(resolve, 1500));
         await r.abort().catch(() => {});
       });

@@ -1,5 +1,9 @@
 # Testnoter — 10. december 2026
 
+## Seneste efterkontrol: oprindeligt kamera og mail
+
+Originalmodellens intro og LCD-overgang er igen afprøvet på desktop og mobil uden browserfejl. Modeldownload og fallback er kontrolleret. Ingen EOS R8-model eller gamle Figma-loadingbilleder hentes. Mailto-linket på Om mig og Kontakt er kontrolleret ved 320, 390, 768 og 1440 px, også med 200% tekst: ingen vandret overflow. Ingen mail blev sendt. Kamerahusets fine bump-tekstur blev visuelt gennemgået i browseren.
+
 ## Seneste efterkontrol: EOS R8 og video i siden
 
 - Simuleret forsinket modeldownload: det tidligere Figma-kamerabillede findes ikke i introens DOM og bliver ikke hentet. Mørk baggrund, status, “Åbn portfolio” og spring-over er synlige.
@@ -40,7 +44,7 @@ Kør `npm run check` og, med serveren åben, `npm test` for de gentagelige hoved
 - Ikke testet på fysisk iPhone/Android, Safari, Firefox eller webhotellet. Mobilbredder i Chrome er ikke en fuld erstatning for disse tests.
 - Automatisk axe-kontrol kan ikke afgøre, om alle alt-tekster og overskrifter er gode, eller om brugeren forstår indholdet. Der er ikke gennemført en fuld WCAG 2.2 AA-audit.
 - Undertekster/transskription til væsentlig tale mangler. De skal baseres på de faktiske videoer.
-- Kontaktmailen mangler. Kontaktsiden siger dette ærligt, men er endnu ikke en brugbar kontaktmulighed.
+- Kontaktmailen er nu bekræftet og indsat som mailto-link på Om mig og Kontakt. Åbning af en faktisk mailklient afhænger af brugerens enhed; ingen mail er sendt i testen.
 - To cases mangler præcist individuelt bidrag. Tattooshops endelige leverance skal bekræftes.
 - LCD-preview er optaget i to faste formater og bruger cover ved andre proportioner. Overgangen er afprøvet ved desktop, mobil og resize; beskæringen kan stadig finjusteres efter Tobias' egen gennemgang.
 - Modellicens og kildeophav skal bekræftes.
@@ -51,7 +55,7 @@ Vælg mindst én person, der er relevant for portfolioens modtager, helst en pro
 
 1. Åbn siden og fortæl med egne ord, hvem Tobias er, og hvilke opgaver han kan bidrage til.
 2. Find et projekt, som viser klipning, lyd eller effekter. Forklar, hvad Tobias selv lavede, og hvad gruppen lavede.
-3. Find ud af, hvordan du ville kontakte Tobias om et samarbejde. Denne opgave skal køres, efter den rigtige mail er indsat.
+3. Find ud af, hvordan du ville kontakte Tobias om et samarbejde. Den rigtige mail er nu indsat og kan bruges til testen.
 
 Notér personens faktiske ord, klik, tøven, fejl og eventuel hjælp. Spørg til sidst, om noget vigtigt manglede. Undgå at nøjes med “kan du lide designet?”.
 

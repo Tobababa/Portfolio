@@ -47,9 +47,9 @@ HTML-filerne indeholder deres eget indhold og navigation. Der kræves ikke JavaS
 
 ## Kameraet
 
-Ny session viser den nye EOS R8-models front med HTML-knappen “Åbn portfolio”. Under indlæsning vises kun den mørke baggrund, status og spring-over; det gamle Figma-kamerabillede er fjernet fra introen. Ét klik flytter synsvinklen omkring det stationære kamera, retter den mod LCD'en og bevæger den tættere på. En kort DOM-overgang udvider skærmens projicerede kanter til viewporten. Den allerede renderede HTML-forside afsløres. Hele forløbet varer ca. 3,2 sekunder plus en fade på 0,28 sekunder.
+Ny session viser det oprindelige kameras front med HTML-knappen “Åbn portfolio”. Under indlæsning vises kun den mørke baggrund, status og spring-over; det gamle Figma-kamerabillede er fjernet fra introen. Ét klik flytter synsvinklen omkring det stationære kamera, retter den mod LCD'en og bevæger den tættere på. En kort DOM-overgang udvider skærmens projicerede kanter til viewporten. Den allerede renderede HTML-forside afsløres. Hele forløbet varer ca. 3,2 sekunder plus en fade på 0,28 sekunder.
 
-LCD'en er en tilføjet plane foran den faktiske, let ujævne skærmflade i EOS R8-modellen. Den nye model har ét mesh, `R8`. Skærmen er kontrolleret bagfra og målt med raycasts efter rotation og centrering. Originalen `EOSR8.obj` er uændret; den særskilte webudgave er `assets/models/eos-r8-web.glb`. Den tidligere model er bevaret som kildehistorik.
+Aktiv model er igen `assets/models/camera_obj_web.glb`, uændret fra Tobias' oprindelige fil. Dens målte LCD-flade og det oprindelige grebsanker bruges til animationen. EOS R8-udgaven er bevaret som historik og indlæses ikke. `js/camera-materials.js` tilføjer en diskret 256 × 256 bump-tekstur til kamerahuset via modellens eksisterende UV-koordinater. Teksturen dannes lokalt med canvas, bevarer den oprindelige farve og ændrer ikke geometrien. Objektivmaterialet er bevaret. Teksturen frigives sammen med scenen.
 
 Introen bruger tilstandene `loading`, `ready`, `animating`, `finished` og `fallback`. Spring-over og Escape virker under indlæsning og animation. WebGL-/modelfejl beholder den mørke baggrund med status og fungerende adgang til forsiden. En timeout på 12 sekunder skifter til fallback. Ved reduceret bevægelse vises indholdet direkte, og hverken modellen eller hero-videoen hentes automatisk. SessionStorage undgår gentagelse; opslag er beskyttet mod blokeret lager. Hjem-links bruger `index.html#forside` og springer også introen over. En frisk session uden dette hash starter forfra.
 
@@ -72,7 +72,6 @@ Three.js **0.170.0** er fastlåst og kopieret lokalt med GLTFLoader og BufferGeo
 
 ## Åbent før endelig aflevering
 
-- Bekræftet kontaktmail og et rigtigt `mailto:`-link.
 - Præcist individuelt bidrag i Tattooshop og Vibe-N samt Tattooshops endelige leverance. Tre kort er vist; eget-bidrag-kravet er endnu ikke afklaret for alle tre.
 - Faktisk brugertest med relevant modtager, observationer og mindst én dokumenteret ændring efter testen.
 - Undertekster eller en gennemgået transskription til væsentlig tale i videoerne. Der er ikke opdigtet undertekster.
@@ -81,7 +80,7 @@ Three.js **0.170.0** er fastlåst og kopieret lokalt med GLTFLoader og BufferGeo
 
 Se [projektstatus](docs/projektkontekst.md), [asset-listen](docs/asset-liste.md), [udviklingsloggen](docs/udviklingslog.md) og [den enkle kodeforklaring](docs/kodeforklaring.md).
 
-## EOS R8-webmodel
+## Tidligere EOS R8-forsøg — ikke aktivt
 
 `EOSR8.obj` er konverteret til en GLB på 8.943.988 byte. Dobbeltforekomster af identiske vertices deles, mens alle 295.588 trekanter bevares. Modellen centreres, skaleres og drejes 90 grader, så objektivdækslet vender mod besøgende. Den tilhørende `EOSR8.mtl` var ikke tilgængelig; webudgaven bruger derfor et mørkt materiale. Kameraets scannede ujævnheder og objektivdæksel er bevaret.
 
@@ -90,3 +89,7 @@ Genskab udgaven uden at ændre originalen:
 ```sh
 node scripts/prepare-eos-model.mjs "C:/Users/Tobab/Downloads/EOSR8.obj"
 ```
+
+## Bekræftet kontakt
+
+Tobias har oplyst `toa004@edu.zealand.dk`. Adressen er indsat som rigtigt mailto-link på både Om mig og Kontakt. Kontaktpladsholderen er fjernet.

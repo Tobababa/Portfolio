@@ -2,6 +2,12 @@
 
 Dette er den lokale opdatering til Tobias' leverede projektkontekst. Den store historiske kontekst i Downloads er bevaret. Seneste brugerbeskeder gælder fortsat.
 
+## Seneste beslutning: gammelt kamera og bekræftet mail
+
+Tobias har fravalgt EOS R8-forsøget. Den aktive model er igen `camera_obj_web.glb` med den oprindelige LCD-kalibrering. Orbit, zoom, Åbn portfolio, indlejret video og fravær af det tidligere Figma-flash er bevaret. En meget fin lokal bump-tekstur er lagt på kamerahuset; oprindelig farve og objektiv er bevaret.
+
+Kontaktmailen er bekræftet som `toa004@edu.zealand.dk` og findes som klikbart mailto-link på Om mig og Kontakt. Kontaktpladsholderen er fjernet.
+
 ## Lavet
 
 - Syv statiske indholdssider i HTML, ekstern CSS og almindelig JavaScript: Forside, Projekter, VoksenCrap, Tattooshop, Vibe-N, Om mig og Kontakt.
@@ -21,20 +27,19 @@ Projekt: `C:/Software/dev/Portfolio`.
 
 ## Stadig åbent før aflevering
 
-1. Tobias skal oplyse kontaktmailen. Kontaktsiden er ærligt midlertidig; den opfylder endnu ikke kravet om en faktisk kontaktmulighed.
-2. Præcis egen indsats i Tattooshop og Vibe-N samt Tattooshops endelige leverance skal bekræftes. De tre cases er vist, men treprojektkravet kan ikke erklæres afklaret endnu.
-3. Rigtig brugertest med relevant modtager, faktiske observationer og mindst én ændring ud fra testen.
-4. Undertekster/transskription til væsentlig tale, modellicens og eventuelt eget portræt.
-5. Upload til eget webhotel, offentligt portfoliolink og efterfølgende kontrol af links, medier og mobilvisning uden login.
-6. Synopsis og litteraturliste efter opgavearket. Ingen synopsis er skrevet i denne kodningsopgave.
+1. Præcis egen indsats i Tattooshop og Vibe-N samt Tattooshops endelige leverance skal bekræftes. De tre cases er vist, men treprojektkravet kan ikke erklæres afklaret endnu.
+2. Rigtig brugertest med relevant modtager, faktiske observationer og mindst én ændring ud fra testen.
+3. Undertekster/transskription til væsentlig tale, modellicens og eventuelt eget portræt.
+4. Upload til eget webhotel, offentligt portfoliolink og efterfølgende kontrol af links, medier og mobilvisning uden login.
+5. Synopsis og litteraturliste efter opgavearket. Ingen synopsis er skrevet i denne kodningsopgave.
 
 ## Næste chat
 
-Start med denne status, README og testnoterne. Bevar brugerens eksisterende ændringer og Git-status. Indsæt bekræftet mail og præcise roller, når Tobias leverer dem. Gennemgå siden sammen med Tobias, gennemfør den rigtige tænke-højt-test, og dokumentér den ændring, observationerne giver anledning til. Publicér kun efter Tobias' konkrete instruktion.
+Start med denne status, README og testnoterne. Bevar brugerens eksisterende ændringer og Git-status. Mailen er bekræftet og indsat. Indsæt præcise roller, når Tobias leverer dem. Gennemgå siden sammen med Tobias, gennemfør den rigtige tænke-højt-test, og dokumentér den ændring, observationerne giver anledning til. Publicér kun efter Tobias' konkrete instruktion.
 
 Eksamensopgave (1).pdf er gennemgået. Aflevering: 18. december kl. 12. Mundtlig eksamen: 11. januar. Synopsen må højst fylde to normalsider á 2.400 tegn, i punktform og uden problemformulering. Brug rigtigt pensum, aldrig opdigtede kilder eller testresultater.
 
-## Nyeste opfølgning — brugerens rettelser
+## Tidligere opfølgning — EOS R8-forsøg
 
 EOSR8.obj erstatter den tidligere kameramodel i introen via en konverteret webudgave, `assets/models/eos-r8-web.glb`. Orbit, målrettet LCD-zoom og overgang til HTML er bevaret og tilpasset den nye geometri. Originalens front peger mod +X; webudgaven drejes, så fronten peger mod +Z. LCD-ankeret er genmålt.
 

@@ -386,5 +386,11 @@
     "Indlejret VbH7K8m9RRc: reel afspilning og pause uden navigation (0.40 sek., readyState 4).",
     "Forside: indlejret reklamefilm og bevaret lokal demoreel.",
     "Loading-knap ved 390px: efterkontrolleret inden for skærmens kanter."
+  ],
+  "senesteKameraOgMail": [
+    "Mailto-link på Om mig og Kontakt ved 320, 390, 768 og 1440 px, også med 200% tekst. Ingen vandret overflow. Ingen mail blev sendt.",
+    "Oprindelig GLB indlæses. EOS R8 og tidligere Figma-loadingbillede indlæses ikke. Spring-over virker.",
+    "Afbrudt original-modeldownload: fallback og Åbn portfolio virker.",
+    "Originalmodellen har eksisterende UV-koordinater (interval 0.00–1.00); bump-teksturen bruger dem."
   ]
 }

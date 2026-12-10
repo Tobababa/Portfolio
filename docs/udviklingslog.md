@@ -1,5 +1,13 @@
 # Udviklingslog — 10. december 2026
 
+## Seneste rettelse: oprindeligt kamera og bekræftet mail
+
+Tobias fravalgte EOS R8-modellen og bad om det gamle kamera igen. `camera_obj_web.glb` og dets målte LCD-koordinater er genaktiveret; originalfilen er ikke ændret. Grebsankeret er også sat tilbage. Det tidligere Figma-loadingbillede er fortsat fjernet, og knappen hedder stadig Åbn portfolio. Indlejrede videoer er bevaret.
+
+Tobias gav mulighed for at tilføje en tekstur. Den oprindelige model har UV-koordinater fra 0 til 1. En deterministisk 256 × 256 grå støjtekstur genereres lokalt i et lille separat modul og bruges som bumpMap på `cameraBody` med bumpScale 0,008. Det giver en meget fin overfladestruktur uden ændring af farve, geometri eller objektiv. Teksturen frigives ved afslutning af introen. Resultatet er gennemgået visuelt.
+
+Den bekræftede adresse `toa004@edu.zealand.dk` er indsat som mailto-link på både Om mig og Kontakt; kontaktens pladsholder og metabeskrivelse er opdateret. Browserkontrollen omfatter de to sider ved fire bredder og 200% tekst, samt originalmodellens normale intro og fallback. Ingen mail er sendt.
+
 ## Seneste rettelse: EOS R8, indlejret video og fjernet flash
 
 Tobias observerede, at det tidligere Figma-kamerabillede flashede ved åbning. Han bad om at fjerne det, ændre CTA-teksten, afspille film på selve siden og erstatte modellen med `EOSR8.obj`, mens animation og zoom bevares. Denne opfølgning erstatter de tidligere beskrivelser af aktiv model, loading-billede og eksterne videolinks nedenfor.
