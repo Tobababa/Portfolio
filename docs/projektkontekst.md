@@ -33,3 +33,9 @@ Projekt: `C:/Software/dev/Portfolio`.
 Start med denne status, README og testnoterne. Bevar brugerens eksisterende ændringer og Git-status. Indsæt bekræftet mail og præcise roller, når Tobias leverer dem. Gennemgå siden sammen med Tobias, gennemfør den rigtige tænke-højt-test, og dokumentér den ændring, observationerne giver anledning til. Publicér kun efter Tobias' konkrete instruktion.
 
 Eksamensopgave (1).pdf er gennemgået. Aflevering: 18. december kl. 12. Mundtlig eksamen: 11. januar. Synopsen må højst fylde to normalsider á 2.400 tegn, i punktform og uden problemformulering. Brug rigtigt pensum, aldrig opdigtede kilder eller testresultater.
+
+## Nyeste opfølgning — brugerens rettelser
+
+EOSR8.obj erstatter den tidligere kameramodel i introen via en konverteret webudgave, `assets/models/eos-r8-web.glb`. Orbit, målrettet LCD-zoom og overgang til HTML er bevaret og tilpasset den nye geometri. Originalens front peger mod +X; webudgaven drejes, så fronten peger mod +Z. LCD-ankeret er genmålt.
+
+Figma-kamerabilledet er fjernet fra introens HTML og preloads, så det ikke længere flasher ved åbning. Loading og fallback bruger mørk baggrund, status og fungerende kontroller. Den første CTA hedder nu “Åbn portfolio”. Reklamefilmen og opvaskerguiden er indlejret på siderne i stedet for at åbne YouTube. Demoreelen forbliver native MP4. De øvrige åbne indholdsoplysninger er uændrede.

@@ -6,9 +6,9 @@ Alle viste projekter og filmstills kommer fra Tobias' materialer eller hans aktu
 
 | Fil i `assets/` | Kilde | Anvendelse |
 | --- | --- | --- |
-| `models/camera_obj_web.glb` | Downloads/camera_obj_web.glb, leveret af Tobias | Uændret webmodel til kameraintro; ca. 1,17 MB |
-| `images/camera-front.webp` | Billedlag i Figma, kameraindgang 1:8 | Loading, 3D-fallback og favicon |
-| `images/camera-front-mobile.webp` | Billedlag i Figma, kameraindgang 1:279 | Mobilens originale loading- og fallback-beskæring |
+| `models/camera_obj_web.glb` | Downloads/camera_obj_web.glb, leveret af Tobias | Tidligere webmodel, bevaret men ikke længere indlæst af introen |
+| `images/camera-front.webp` | Billedlag i Figma, kameraindgang 1:8 | Tidligere loading/fallback; arkiveret og ikke længere brugt i introen |
+| `images/camera-front-mobile.webp` | Billedlag i Figma, kameraindgang 1:279 | Tidligere mobil-fallback; bevaret og ikke længere vist |
 | `images/hero-poster.webp` | Heroens stillbillede i Figma 1:286 | Hero uden bevægelse og demoreel-poster |
 | `videos/hero-loop.mp4` | Downloads/voksencrap-loop (3).gif | Lydløst 10-sekunders loop, 560 × 314; 1,55 MB |
 | `videos/demoreel.mp4` | Downloads/Tobias-Alstrup-Demoreel.mp4 | 1080p H.264/AAC, 44,842 sekunder; 37,44 MB |
@@ -48,3 +48,9 @@ Alle tre er leveret af Tobias og åbnet i browser uden login den 10. december 20
 - Et rigtigt portræt kan erstatte den midlertidige silhuet.
 - Kontaktmail og konkret individuel rolle i to cases mangler som indholdsoplysninger, ikke som billedfiler.
 - Den lokale demo-webudgave er under 100 MB. Ingen rå kildevideo eller Premiere-/Blender-kilder skal pushes. Originalerne ligger fortsat i Downloads.
+
+## Opfølgning: EOS R8 og video på siden
+
+Aktiv kameramodel: `models/eos-r8-web.glb`, en særskilt 8,94 MB webudgave af Tobias' nye `Downloads/EOSR8.obj` (28,82 MB). Originalen er bevaret. Den refererede `EOSR8.mtl` var ikke tilgængelig, så et mørkt materiale er sat på. Modellen har objektivdæksel og en let ujævn scannet overflade. Intet tidligere Figma-kamerabillede indlæses som loading/fallback. `images/favicon.svg` er et enkelt mærke i portfolioens eksisterende farver og erstatter det gamle kameraikon.
+
+De to casefilm bruger nu `youtube-nocookie.com/embed/…` på selve hjemmesiden. Demoreelen er fortsat den lokale MP4. De tidligere eksterne videolinks i sidernes UI er fjernet.

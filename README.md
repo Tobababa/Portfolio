@@ -23,7 +23,7 @@ Browsertesten forudsætter, at den lokale server kører, og at Google Chrome er 
 
 ## Upload til webhotel
 
-Der er ingen nødvendig build. `npm run package` kopierer de syv HTML-filer og mapperne `css/`, `js/` og `assets/` til `dist/`. Upload **indholdet** af den mappe samlet til dit webhotel, enten i roden eller en undermappe. Bevar mappestrukturen og små/store bogstaver. Upload ikke `.git/`, `node_modules/`, `tmp/`, `.idea/` eller de oprindelige kildemedier. Der er ingen CDN-kald i sidens runtime og ingen Node- eller PHP-afhængighed på webhotellet.
+Der er ingen nødvendig build. `npm run package` kopierer de syv HTML-filer og mapperne `css/`, `js/` og `assets/` til `dist/`. Upload **indholdet** af den mappe samlet til dit webhotel, enten i roden eller en undermappe. Bevar mappestrukturen og små/store bogstaver. Upload ikke `.git/`, `node_modules/`, `tmp/`, `.idea/` eller de oprindelige kildemedier. 3D, fonts og styles leveres lokalt. Casefilmene indlejres fra YouTube, mens demoreelen ligger lokalt. Webhotellet kræver hverken Node eller PHP.
 
 Kontrollér efter upload, at serveren leverer `.js` som JavaScript, `.glb` som binær model og `.mp4` som video. HTTP Range-forespørgsler til MP4 skal understøttes, så man kan søge i reelen. Test både forsiden og et direkte caselink uden login. Ingen publicering eller push er udført i denne arbejdsgang.
 
@@ -47,11 +47,11 @@ HTML-filerne indeholder deres eget indhold og navigation. Der kræves ikke JavaS
 
 ## Kameraet
 
-Ny session viser fronten med en rigtig HTML-knap. Ét klik flytter synsvinklen omkring det stationære kamera, retter den mod LCD'en og bevæger den tættere på. En kort DOM-overgang udvider skærmens projicerede kanter til viewporten. Den allerede renderede HTML-forside afsløres. Hele forløbet varer ca. 3,2 sekunder plus en fade på 0,28 sekunder.
+Ny session viser den nye EOS R8-models front med HTML-knappen “Åbn portfolio”. Under indlæsning vises kun den mørke baggrund, status og spring-over; det gamle Figma-kamerabillede er fjernet fra introen. Ét klik flytter synsvinklen omkring det stationære kamera, retter den mod LCD'en og bevæger den tættere på. En kort DOM-overgang udvider skærmens projicerede kanter til viewporten. Den allerede renderede HTML-forside afsløres. Hele forløbet varer ca. 3,2 sekunder plus en fade på 0,28 sekunder.
 
-LCD'en er en tilføjet plane tæt foran den faktiske flade i kamerahuset. Modellen har kun `cameraBody` og `cameraLens`, så skærmens koordinater er målt på de sammenhængende trekanter efter centrering. Målingerne og front-/side-/bagkontrollen er beskrevet i udviklingsloggen. Selve GLB-filen er uændret.
+LCD'en er en tilføjet plane foran den faktiske, let ujævne skærmflade i EOS R8-modellen. Den nye model har ét mesh, `R8`. Skærmen er kontrolleret bagfra og målt med raycasts efter rotation og centrering. Originalen `EOSR8.obj` er uændret; den særskilte webudgave er `assets/models/eos-r8-web.glb`. Den tidligere model er bevaret som kildehistorik.
 
-Introen bruger tilstandene `loading`, `ready`, `animating`, `finished` og `fallback`. Spring-over og Escape virker under indlæsning og animation. WebGL-/modelfejl viser det lokale fallback-billede med fungerende adgang til forsiden. En timeout på 12 sekunder skifter til fallback. Ved reduceret bevægelse vises indholdet direkte, og hverken modellen eller hero-videoen hentes automatisk. SessionStorage undgår gentagelse; opslag er beskyttet mod blokeret lager. Hjem-links bruger `index.html#forside` og springer også introen over. En frisk session uden dette hash starter forfra.
+Introen bruger tilstandene `loading`, `ready`, `animating`, `finished` og `fallback`. Spring-over og Escape virker under indlæsning og animation. WebGL-/modelfejl beholder den mørke baggrund med status og fungerende adgang til forsiden. En timeout på 12 sekunder skifter til fallback. Ved reduceret bevægelse vises indholdet direkte, og hverken modellen eller hero-videoen hentes automatisk. SessionStorage undgår gentagelse; opslag er beskyttet mod blokeret lager. Hjem-links bruger `index.html#forside` og springer også introen over. En frisk session uden dette hash starter forfra.
 
 Mens overlayet er åbent, er indholdet `inert`, og Tab holdes mellem introens kontroller. Efter afslutning frigives indholdet og fokus flyttes til `main`. Rendereren kører ikke kontinuerligt, mens kameraet står stille. Animation og GPU-ressourcer stoppes efter afslutning.
 
@@ -59,7 +59,7 @@ Mens overlayet er åbent, er indholdet `inert`, og Tab holdes mellem introens ko
 
 ## Medier, afhængigheder og licenser
 
-Originalerne i Downloads er bevaret. Heroen er en særskilt 560 × 314 H.264-webudgave af dit GIF-loop: ca. 1,55 MB, uden lyd. Demoreelen er en særskilt 1920 × 1080 H.264/AAC-webudgave: 44,842 sekunder, ca. 37,44 MB, original lyd bevaret. Den hentes med `preload="metadata"`, afspilles efter brugerhandling og har native kontroller. YouTube-linket fungerer som alternativ. De to casefilm åbner dine bekræftede YouTube-links; fraklip er ikke med i casegalleriet.
+Originalerne i Downloads er bevaret. Heroen er en særskilt 560 × 314 H.264-webudgave af dit GIF-loop: ca. 1,55 MB, uden lyd. Demoreelen er en særskilt 1920 × 1080 H.264/AAC-webudgave: 44,842 sekunder, ca. 37,44 MB, original lyd bevaret. Den hentes med `preload="metadata"`, afspilles efter brugerhandling og har native kontroller. De to casefilm afspilles i indlejrede YouTube-afspillere på hjemmesiden med titler og fuldskærm. Ingen automatisk afspilning med lyd. Fraklip er ikke med i casegalleriet.
 
 Webudgaverne kan genskabes med FFmpeg (originalerne er ikke i repoet):
 
@@ -80,3 +80,13 @@ Three.js **0.170.0** er fastlåst og kopieret lokalt med GLTFLoader og BufferGeo
 - Modellicens, webhotel, offentligt portfoliolink og kontrol af video/links efter upload.
 
 Se [projektstatus](docs/projektkontekst.md), [asset-listen](docs/asset-liste.md), [udviklingsloggen](docs/udviklingslog.md) og [den enkle kodeforklaring](docs/kodeforklaring.md).
+
+## EOS R8-webmodel
+
+`EOSR8.obj` er konverteret til en GLB på 8.943.988 byte. Dobbeltforekomster af identiske vertices deles, mens alle 295.588 trekanter bevares. Modellen centreres, skaleres og drejes 90 grader, så objektivdækslet vender mod besøgende. Den tilhørende `EOSR8.mtl` var ikke tilgængelig; webudgaven bruger derfor et mørkt materiale. Kameraets scannede ujævnheder og objektivdæksel er bevaret.
+
+Genskab udgaven uden at ændre originalen:
+
+```sh
+node scripts/prepare-eos-model.mjs "C:/Users/Tobab/Downloads/EOSR8.obj"
+```

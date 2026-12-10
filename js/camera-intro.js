@@ -52,7 +52,10 @@ function fallback() {
   setState("fallback");
   loadController?.abort();
   scene?.dispose();
-  status.textContent = "Åbn portfolioen med Optag, eller spring introen over.";
+  status.textContent =
+    "Portfolioen er klar. Vælg Åbn portfolio for at fortsætte.";
+  recordButton.style.removeProperty("left");
+  recordButton.style.removeProperty("top");
 }
 async function start() {
   if (state === "animating" || state === "finished") return;

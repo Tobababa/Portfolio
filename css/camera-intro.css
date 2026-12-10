@@ -12,18 +12,6 @@
   height: 100dvh;
   overflow: hidden;
 }
-.camera-fallback {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  transition: opacity 0.25s;
-}
-.camera-fallback img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
 .camera-stage {
   position: absolute;
   inset: 0;
@@ -39,10 +27,6 @@
 .camera-intro[data-state="animating"] .camera-stage {
   opacity: 1;
 }
-.camera-intro[data-state="ready"] .camera-fallback,
-.camera-intro[data-state="animating"] .camera-fallback {
-  opacity: 0;
-}
 .intro-name {
   position: absolute;
   top: max(1.7rem, env(safe-area-inset-top));
@@ -53,8 +37,8 @@
 }
 .record-button {
   position: absolute;
-  left: 25%;
-  top: 32%;
+  left: 50%;
+  top: 50%;
   transform: translate(-50%, -50%);
   display: flex;
   align-items: center;
@@ -131,12 +115,7 @@
   pointer-events: none;
 }
 @media (max-width: 47.99rem) {
-  .camera-fallback {
-    object-position: 50% center;
-  }
   .record-button {
-    left: 25%;
-    top: 40%;
     font-size: 1.1rem;
     gap: 1rem;
   }
@@ -148,7 +127,6 @@
 @media (prefers-reduced-motion: reduce) {
   .camera-intro,
   .camera-stage,
-  .camera-fallback,
   .record-button {
     transition: none !important;
   }

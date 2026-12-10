@@ -80,6 +80,8 @@ try {
     });
   }
   await page.goto(base + "/");
+  assert.equal(await page.locator("iframe.video-embed").count(), 1);
+  assert.equal(await page.locator('a[href*="youtube"], a[href*="youtu.be"]').count(), 0);
   const video = page.locator("video[controls]");
   await video.evaluate(
     (v) =>
@@ -132,6 +134,8 @@ try {
     watch(p);
     await p.goto(base + "/");
     await p.locator('.camera-intro[data-state="ready"]').waitFor();
+    assert.equal((await p.locator(".record-button").innerText()).trim(), "Åbn portfolio");
+    assert.equal(await p.locator(".camera-intro img, .camera-fallback").count(), 0);
     await p.waitForTimeout(350);
     assert.equal(
       await p.locator("#site-content").evaluate((el) => el.inert),
@@ -197,9 +201,9 @@ try {
     const p = await ctx.newPage();
     p.on("pageerror", (e) => errors.push(e.message));
     if (mode === "failure")
-      await p.route("**/camera_obj_web.glb", (r) => r.abort());
+      await p.route("**/eos-r8-web.glb", (r) => r.abort());
     if (mode === "loading")
-      await p.route("**/camera_obj_web.glb", async (r) => {
+      await p.route("**/eos-r8-web.glb", async (r) => {
         await new Promise((resolve) => setTimeout(resolve, 1500));
         await r.abort().catch(() => {});
       });

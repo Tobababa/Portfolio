@@ -1,5 +1,20 @@
 # Udviklingslog — 10. december 2026
 
+## Seneste rettelse: EOS R8, indlejret video og fjernet flash
+
+Tobias observerede, at det tidligere Figma-kamerabillede flashede ved åbning. Han bad om at fjerne det, ændre CTA-teksten, afspille film på selve siden og erstatte modellen med `EOSR8.obj`, mens animation og zoom bevares. Denne opfølgning erstatter de tidligere beskrivelser af aktiv model, loading-billede og eksterne videolinks nedenfor.
+
+- Kamerabilledets `picture` og begge preloads er fjernet. Loading og fejl viser den mørke baggrund med status og fungerende kontroller. Et langsomt modeldownload blev simuleret: ingen gamle kamerabilleder i DOM eller netværk.
+- CTA hedder “Åbn portfolio”. Klasse- og variabelnavne for knappen er bevaret, så ændringen ikke kræver en unødig omskrivning af fokusstyringen.
+- Reklamefilm på forside/case og opvaskerguide på casen bruger nu indlejrede YouTube-afspillere med titel, responsivt 16:9-format, native kontroller og fuldskærm. Demoreelen er fortsat lokal MP4. Begge casefilm blev startet inde på hjemmesiden og nåede `readyState=4`; videoernes tid gik frem, og pause blev afprøvet. Casens URL blev ikke ændret.
+- `EOSR8.obj` på 28.822.916 byte er bevaret i Downloads. En særskilt GLB på 8.943.988 byte er lavet med `scripts/prepare-eos-model.mjs`. Identiske vertices deles, så der er 168.596 vertices og de oprindelige 295.588 trekanter. Modellen er ikke erstattet med en tegnet form.
+- OBJ-filen henviser til `EOSR8.mtl`, som ikke var tilgængelig. Der er derfor sat et mørkt materiale på. Objektivdækslet og den scannede overflade er bevaret.
+- Den oprindelige front vender mod +X. Webudgaven drejes −90° om Y, så fronten vender mod +Z. Efter skalering og centrering er grænserne X ±1,5, Y ca. ±1,00002 og Z ca. ±1,14634.
+- Bagsiden blev vist og kontrolleret i browseren. Fem raycasts i den indre skærmflade målte bl.a. X ca. −0,45 til 1,18, Y −0,79 til 0,10 og Z omkring −0,90, med overfladenormal mod −Z. Den nye LCD-plane er 1,64 × 0,90 ved (0,36; −0,345; −0,925). Den ligger lidt foran den ujævne skærmflade og holder sig inden for displayområdet. Grebets knapanker er tilpasset modellen.
+- Orbit, dolly, LCD-overgang, session, reduceret bevægelse og fallback er bevaret. Normal intro blev afprøvet på desktop og mobil uden browserfejl.
+
+Der er stadig ikke udført en rigtig brugertest; dette er Tobias' egen konkrete feedback og efterfølgende teknisk efterkontrol.
+
 ## Grundlag og egne beslutninger
 
 Tobias leverede en samlet udviklingsprompt, projektkontekst og arbejdsregler. Han valgte den filmiske Figma-fil som kodegrundlag, syv separate sider, egne medier, en kameraindgang med ét nødvendigt klik, video som fagligt fokus og webdesign som supplerende styrke. Seneste tekster om humor, kant, teknisk erfaring og personligt udtryk skulle bevares. Ingen kontakt til virksomheder, push eller publicering er bestilt.

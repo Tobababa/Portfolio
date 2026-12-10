@@ -9,7 +9,7 @@
       content="VoksenCrap er en webapp, hvor unge, der lige er flyttet hjemmefra, kan finde korte videoer om alt det praktiske i hverdagen."
     >
     <meta name="theme-color" content="#101821">
-    <link rel="icon" href="assets/images/camera-front.webp" type="image/webp">
+    <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
     <link rel="stylesheet" href="css/style.css">
 
     <script src="js/main.js" defer></script>
@@ -159,39 +159,31 @@
             <h2>Filmene</h2>
             <article id="film">
               <h3>Reklamefilmen</h3>
-              <a
-                class="video-link"
-                href="https://www.youtube.com/watch?v=ZZOPhWx0slg"
-                aria-label="Se reklamefilmen på YouTube"
-              >
-                <img
-                  src="assets/images/voksencrap-reklame.webp"
-                  alt=""
-                  class=""
-                  width="510"
-                  height="286"
-                  loading="lazy"
-                >
-                <span class="btn btn-light">Afspil reklamefilmen ↗</span>
-              </a>
+              <iframe
+                class="video-embed"
+                src="https://www.youtube-nocookie.com/embed/ZZOPhWx0slg?rel=0"
+                title="VoksenCrap – reklamefilm"
+                width="1280"
+                height="720"
+                loading="lazy"
+                referrerpolicy="strict-origin-when-cross-origin"
+                allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                allowfullscreen
+              ></iframe>
             </article>
             <article id="guide">
               <h3>Prep din opvasker</h3>
-              <a
-                class="video-link"
-                href="https://www.youtube.com/watch?v=VbH7K8m9RRc"
-                aria-label="Se videoguiden på YouTube"
-              >
-                <img
-                  src="assets/images/voksencrap-guide.webp"
-                  alt=""
-                  class=""
-                  width="510"
-                  height="286"
-                  loading="lazy"
-                >
-                <span class="btn btn-light">Afspil videoguiden ↗</span>
-              </a>
+              <iframe
+                class="video-embed"
+                src="https://www.youtube-nocookie.com/embed/VbH7K8m9RRc?rel=0"
+                title="VoksenCrap – Prep din opvasker"
+                width="1280"
+                height="720"
+                loading="lazy"
+                referrerpolicy="strict-origin-when-cross-origin"
+                allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                allowfullscreen
+              ></iframe>
             </article>
           </section>
           <section class="learning">

@@ -1,5 +1,14 @@
 # Testnoter — 10. december 2026
 
+## Seneste efterkontrol: EOS R8 og video i siden
+
+- Simuleret forsinket modeldownload: det tidligere Figma-kamerabillede findes ikke i introens DOM og bliver ikke hentet. Mørk baggrund, status, “Åbn portfolio” og spring-over er synlige.
+- Ny EOS R8-model og den tilpassede LCD-overgang afprøvet ved 390 og 1440 px; ingen lokale browserfejl i disse forløb.
+- Begge casefilm startet i indlejrede afspillere inde på VoksenCrap-siden. Reklamen nåede 0,27 sekunder og guiden 0,40 sekunder med `readyState=4`; pause virkede. Ingen navigation væk fra casen. Opstart krævede buffering fra YouTube.
+- Forsiden har én indlejret reklamefilm og den bevarede lokale demoreel. Videolinks, som før åbnede YouTube, er fjernet fra sidernes UI.
+- Tidligere noter om statisk kamerabillede som fallback og film, der åbner eksternt, er historik for første version. Aktuel fallback er status/kontroller på mørk baggrund.
+- Den gentagne hovedkontrol bestod alle 35 responsive kombinationer, video og introens normal-/fejlforløb uden lokale browserfejl. axe fandt tre typer tilgængelighedsfejl inde i YouTubes eksterne mobilafspiller på forsiden (`aria-allowed-attr`, `aria-prohibited-attr`, `button-name`). De er registreret i rapporten og kan ikke rettes i portfolioens HTML. De øvrige seks sider fik ingen rapporterede axe-fejl i denne kørsel. Der påstås derfor ikke nul tilgængelighedsfejl for den indlejrede tredjepartsafspiller.
+
 ## Tekniske kontroller udført af Codex
 
 Miljø: lokal HTTP-server, Google Chrome via Playwright på Windows. Resultaterne gælder denne lokale udviklingsversion. De er ikke en test på webhotellet eller en rigtig brugertest.
@@ -12,7 +21,7 @@ Miljø: lokal HTTP-server, Google Chrome via Playwright på Windows. Resultatern
 | Responsive layouts | Alle syv sider ved 320, 390, 768, 1024 og 1440 px: ingen vandret overflow, ingen manglende billeder. 35 kombinationer. |
 | Visuel kontrol | Screenshots af alle sider ved 390/1440 sammenholdt med Figma. Mobilens portrætrækkefølge og kontaktens tekstflow blev rettet. |
 | 200% tekst | Forsiden ved alle fem bredder og alle syv sider ved 320 px. Testen fandt overflow i projektoverskrifter, lange ord, knapper og footer; det blev rettet med tekstombrydning og fleksible bredder. Ingen vandret overflow i efterkontrollen. |
-| Automatiske tilgængelighedsregler | axe-core med WCAG 2 A/AA, 2.1 AA og 2.2 AA-tags: ingen rapporterede overtrædelser på de syv sider. Det er ikke en fuld audit. |
+| Automatiske tilgængelighedsregler | Første version uden embeds: ingen rapporterede overtrædelser. Efter indlejring: tre fejltyper inde i YouTubes mobilafspiller; se seneste efterkontrol ovenfor. Ingen fuld audit. |
 | Tastatur | Skip-link går til `main`. Optag kan aktiveres med Enter. Tab holdes i introen, mens baggrunden er `inert`. Fokus flyttes tilbage til hovedindholdet efter afslutning. |
 | Intro, normal | Front → orbit → LCD → forside gennemført ved 390 og 1440 px. Dobbeltklik starter ikke flere forløb. Resize under animation afprøvet. |
 | Intro, navigation | Hjem-link fra projektoversigten og efterfølgende reload gentager ikke introen i samme session. |
