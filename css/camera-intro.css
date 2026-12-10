@@ -1,0 +1,155 @@
+.intro-active {
+  overflow: hidden;
+}
+.camera-intro {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  isolation: isolate;
+  background: radial-gradient(ellipse at 60% 70%, #344765, #101821 75%);
+  color: var(--light);
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
+}
+.camera-fallback {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  transition: opacity 0.25s;
+}
+.camera-fallback img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.camera-stage {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 0.25s;
+}
+.camera-stage canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.camera-intro[data-state="ready"] .camera-stage,
+.camera-intro[data-state="animating"] .camera-stage {
+  opacity: 1;
+}
+.camera-intro[data-state="ready"] .camera-fallback,
+.camera-intro[data-state="animating"] .camera-fallback {
+  opacity: 0;
+}
+.intro-name {
+  position: absolute;
+  top: max(1.7rem, env(safe-area-inset-top));
+  left: var(--gutter);
+  font-size: clamp(1.1rem, 1.8vw, 1.5rem);
+  font-weight: 700;
+  z-index: 3;
+}
+.record-button {
+  position: absolute;
+  left: 25%;
+  top: 32%;
+  transform: translate(-50%, -50%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1.6rem;
+  min-height: 64px;
+  min-width: 151px;
+  padding: 1rem 1.5rem;
+  border: 0;
+  border-radius: 8px;
+  background: var(--light);
+  color: var(--ink);
+  font-weight: 700;
+  font-size: 1.2rem;
+  box-shadow: 0 6px 24px #10182130;
+  z-index: 3;
+  transition:
+    opacity 0.2s,
+    box-shadow 0.2s;
+}
+.record-button span {
+  width: 14px;
+  height: 14px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: var(--red);
+}
+.record-button:hover {
+  box-shadow:
+    0 0 0 4px #fff9f23b,
+    0 6px 24px #10182130;
+}
+.camera-intro[data-state="animating"] .record-button {
+  opacity: 0;
+  pointer-events: none;
+}
+.camera-intro[data-state="animating"] .record-button span {
+  background: #ff726e;
+  box-shadow: 0 0 18px #ff726e;
+}
+.intro-skip {
+  position: absolute;
+  bottom: max(1.5rem, env(safe-area-inset-bottom));
+  right: var(--gutter);
+  color: var(--light);
+  font-size: 0.875rem;
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  text-shadow: 0 1px 5px #101821;
+  z-index: 4;
+}
+.intro-status {
+  position: absolute;
+  bottom: 2.2rem;
+  left: var(--gutter);
+  font-size: 0.8rem;
+  max-width: 45%;
+  text-shadow: 0 1px 5px #101821;
+  z-index: 3;
+}
+.lcd-transition {
+  position: absolute;
+  z-index: 2;
+  background-color: var(--ink);
+  background-size: cover;
+  background-position: center;
+  pointer-events: none;
+  will-change: inset;
+}
+.camera-intro.is-leaving {
+  opacity: 0;
+  transition: opacity 0.28s ease;
+  pointer-events: none;
+}
+@media (max-width: 47.99rem) {
+  .camera-fallback {
+    object-position: 50% center;
+  }
+  .record-button {
+    left: 25%;
+    top: 40%;
+    font-size: 1.1rem;
+    gap: 1rem;
+  }
+  .intro-status {
+    bottom: 5rem;
+    max-width: 80%;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .camera-intro,
+  .camera-stage,
+  .camera-fallback,
+  .record-button {
+    transition: none !important;
+  }
+}
