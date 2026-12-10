@@ -1,0 +1,352 @@
+{
+  "dato": "2026-12-10",
+  "miljoe": "Lokal HTTP-server, Chrome/Playwright på Windows",
+  "hovedkontrol": {
+    "pages": [
+      {
+        "file": "index.html",
+        "width": 320,
+        "overflow": false,
+        "images": true,
+        "h1": 1,
+        "language": "da"
+      },
+      {
+        "file": "projekter.html",
+        "width": 320,
+        "overflow": false,
+        "images": true,
+        "h1": 1,
+        "language": "da"
+      },
+      {
+        "file": "voksencrap.html",
+        "width": 320,
+        "overflow": false,
+        "images": true,
+        "h1": 1,
+        "language": "da"
+      },
+      {
+        "file": "tattooshop.html",
+        "width": 320,
+        "overflow": false,
+        "images": true,
+        "h1": 1,
+        "language": "da"
+      },
+      {
+        "file": "vibe-n.html",
+        "width": 320,
+        "overflow": false,
+        "images": true,
+        "h1": 1,
+        "language": "da"
+      },
+      {
+        "file": "om-mig.html",
+        "width": 320,
+        "overflow": false,
+        "images": true,
+        "h1": 1,
+        "language": "da"
+      },
+      {
+        "file": "kontakt.html",
+        "width": 320,
+        "overflow": false,
+        "images": true,
+        "h1": 1,
+        "language": "da"
+      },
+      {
+        "file": "index.html",
+        "width": 390,
+        "overflow": false,
+        "images": true,
+        "h1": 1,
+        "language": "da"
+      },
+      {
+        "file": "projekter.html",
+        "width": 390,
+        "overflow": false,
+        "images": true,
+        "h1": 1,
+        "language": "da"
+      },
+      {
+        "file": "voksencrap.html",
+        "width": 390,
+        "overflow": false,
+        "images": true,
+        "h1": 1,
+        "language": "da"
+      },
+      {
+        "file": "tattooshop.html",
+        "width": 390,
+        "overflow": false,
+        "images": true,
+        "h1": 1,
+        "language": "da"
+      },
+      {
+        "file": "vibe-n.html",
+        "width": 390,
+        "overflow": false,
+        "images": true,
+        "h1": 1,
+        "language": "da"
+      },
+      {
+        "file": "om-mig.html",
+        "width": 390,
+        "overflow": false,
+        "images": true,
+        "h1": 1,
+        "language": "da"
+      },
+      {
+        "file": "kontakt.html",
+        "width": 390,
+        "overflow": false,
+        "images": true,
+        "h1": 1,
+        "language": "da"
+      },
+      {
+        "file": "index.html",
+        "width": 768,
+        "overflow": false,
+        "images": true,
+        "h1": 1,
+        "language": "da"
+      },
+      {
+        "file": "projekter.html",
+        "width": 768,
+        "overflow": false,
+        "images": true,
+        "h1": 1,
+        "language": "da"
+      },
+      {
+        "file": "voksencrap.html",
+        "width": 768,
+        "overflow": false,
+        "images": true,
+        "h1": 1,
+        "language": "da"
+      },
+      {
+        "file": "tattooshop.html",
+        "width": 768,
+        "overflow": false,
+        "images": true,
+        "h1": 1,
+        "language": "da"
+      },
+      {
+        "file": "vibe-n.html",
+        "width": 768,
+        "overflow": false,
+        "images": true,
+        "h1": 1,
+        "language": "da"
+      },
+      {
+        "file": "om-mig.html",
+        "width": 768,
+        "overflow": false,
+        "images": true,
+        "h1": 1,
+        "language": "da"
+      },
+      {
+        "file": "kontakt.html",
+        "width": 768,
+        "overflow": false,
+        "images": true,
+        "h1": 1,
+        "language": "da"
+      },
+      {
+        "file": "index.html",
+        "width": 1024,
+        "overflow": false,
+        "images": true,
+        "h1": 1,
+        "language": "da"
+      },
+      {
+        "file": "projekter.html",
+        "width": 1024,
+        "overflow": false,
+        "images": true,
+        "h1": 1,
+        "language": "da"
+      },
+      {
+        "file": "voksencrap.html",
+        "width": 1024,
+        "overflow": false,
+        "images": true,
+        "h1": 1,
+        "language": "da"
+      },
+      {
+        "file": "tattooshop.html",
+        "width": 1024,
+        "overflow": false,
+        "images": true,
+        "h1": 1,
+        "language": "da"
+      },
+      {
+        "file": "vibe-n.html",
+        "width": 1024,
+        "overflow": false,
+        "images": true,
+        "h1": 1,
+        "language": "da"
+      },
+      {
+        "file": "om-mig.html",
+        "width": 1024,
+        "overflow": false,
+        "images": true,
+        "h1": 1,
+        "language": "da"
+      },
+      {
+        "file": "kontakt.html",
+        "width": 1024,
+        "overflow": false,
+        "images": true,
+        "h1": 1,
+        "language": "da"
+      },
+      {
+        "file": "index.html",
+        "width": 1440,
+        "overflow": false,
+        "images": true,
+        "h1": 1,
+        "language": "da"
+      },
+      {
+        "file": "projekter.html",
+        "width": 1440,
+        "overflow": false,
+        "images": true,
+        "h1": 1,
+        "language": "da"
+      },
+      {
+        "file": "voksencrap.html",
+        "width": 1440,
+        "overflow": false,
+        "images": true,
+        "h1": 1,
+        "language": "da"
+      },
+      {
+        "file": "tattooshop.html",
+        "width": 1440,
+        "overflow": false,
+        "images": true,
+        "h1": 1,
+        "language": "da"
+      },
+      {
+        "file": "vibe-n.html",
+        "width": 1440,
+        "overflow": false,
+        "images": true,
+        "h1": 1,
+        "language": "da"
+      },
+      {
+        "file": "om-mig.html",
+        "width": 1440,
+        "overflow": false,
+        "images": true,
+        "h1": 1,
+        "language": "da"
+      },
+      {
+        "file": "kontakt.html",
+        "width": 1440,
+        "overflow": false,
+        "images": true,
+        "h1": 1,
+        "language": "da"
+      }
+    ],
+    "intro": [
+      "Reduceret bevægelse: ingen intro eller automatisk video. Skip-link virker.",
+      "Orbit/LCD, tastatur, dobbeltklik, resize, hjem-link og reload: 390px OK",
+      "Orbit/LCD, tastatur, dobbeltklik, resize, hjem-link og reload: 1440px OK",
+      "failure: indhold og navigation OK",
+      "loading: indhold og navigation OK",
+      "webgl: indhold og navigation OK",
+      "storage: indhold og navigation OK",
+      "Uden JavaScript: navigation og indhold OK"
+    ],
+    "accessibility": [
+      {
+        "file": "index.html",
+        "violations": []
+      },
+      {
+        "file": "projekter.html",
+        "violations": []
+      },
+      {
+        "file": "voksencrap.html",
+        "violations": []
+      },
+      {
+        "file": "tattooshop.html",
+        "violations": []
+      },
+      {
+        "file": "vibe-n.html",
+        "violations": []
+      },
+      {
+        "file": "om-mig.html",
+        "violations": []
+      },
+      {
+        "file": "kontakt.html",
+        "violations": []
+      }
+    ],
+    "media": {
+      "duration": 44.842,
+      "width": 1920,
+      "height": 1080,
+      "controls": true,
+      "autoplay": false,
+      "playPauseSeek": true
+    },
+    "errors": []
+  },
+  "ekstra": [
+    "Forside ved 200% tekststørrelse: ingen vandret overflow ved 320, 390, 768, 1024 og 1440 px.",
+    "Native fuldskærm på demoreel: åbnet og lukket i Chrome.",
+    "Forsidens lokale navigationsdestinationer returnerer HTTP 200.",
+    "Mobil med 150 ms latenstid, ca. 1,6 Mbit/s og 4× CPU-throttle: navigation virker. Reduceret bevægelse henter ingen GLB.",
+    "Simuleret undermappe: model/moduler, hjem, projektoversigt og direkte caselink virker med relative stier.",
+    "Modeldownload uden svar: timeout til fallback efter 12 sekunder; Optag åbner forsiden.",
+    "Skift til reduceret bevægelse under intro: åbner forsiden og stopper hero."
+  ],
+  "visuelSlutkontrol": [
+    "desktop: front, side, bagside, LCD og rigtig forside kontrolleret. Ingen browserfejl.",
+    "mobil: front, side, bagside, LCD og rigtig forside kontrolleret. Ingen browserfejl.",
+    "Alle syv sider ved 320 px og 200% tekst: ingen vandret overflow."
+  ],
+  "begraensning": "Automatiske og tekniske kontroller, ikke en rigtig brugertest eller fuld WCAG-audit."
+}

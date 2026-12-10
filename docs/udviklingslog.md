@@ -1,0 +1,71 @@
+# Udviklingslog — 10. december 2026
+
+## Grundlag og egne beslutninger
+
+Tobias leverede en samlet udviklingsprompt, projektkontekst og arbejdsregler. Han valgte den filmiske Figma-fil som kodegrundlag, syv separate sider, egne medier, en kameraindgang med ét nødvendigt klik, video som fagligt fokus og webdesign som supplerende styrke. Seneste tekster om humor, kant, teknisk erfaring og personligt udtryk skulle bevares. Ingen kontakt til virksomheder, push eller publicering er bestilt.
+
+Codex læste `Agents.md`, alle 16 aktive Figma-frames via MCP, style tile 30:73, koncept 32:73 og prototypens klikdestinationer. Eksamensopgave (1).pdf blev tekstlæst og alle fire sider renderet og gennemgået visuelt. VoksenCrap (1).pdf og Temaprojekt 1 del 2 (1).pdf blev tekstlæst. VoksenCraps side 13 blev renderet til det dokumenterede Premiere-eksempel.
+
+Projektmappen indeholdt ved start kun arbejdsregler og IDE-filer. Git havde et allerede konfigureret remote: `https://github.com/Tobababa/Portfolio.git`. `Agents.md` var allerede delvist staged med brugerændringer; disse blev bevaret. Repoet havde endnu ingen commits.
+
+## Første fungerende indhold
+
+Codex omsatte Figma til syv statiske HTML-filer, fælles CSS og små JS-filer. Normal navigation og indhold kræver ikke JavaScript. Inter og Three.js ligger lokalt. Projektkortene er rigtige links, og aktiv hovedside markeres med `aria-current`. Cases har fælles struktur, men eget faktuelt indhold.
+
+Figma-teksterne blev bevaret, herunder den opdaterede forsideintroduktion, de længere læringsafsnit og Om mig-afsnittet “Det kan jeg bidrage med”. Der blev tilføjet korte faktalinjer om målgruppe, rolle og leverance, baseret på Tobias' oplysninger. Tattooshop og Vibe-N siger udtrykkeligt, at det præcise individuelle bidrag mangler. Kontakt er et ærligt midlertidigt område. Ingen falsk adresse eller formular.
+
+## Dokumenterede tilpasninger fra Figma
+
+- Faste Figma-koordinater er erstattet af normalt dokumentflow, Grid og Flexbox. Det forhindrer overlap ved længere tekst og mellemstørrelser.
+- Kontaktframet på desktop har overlap mellem overskrift og brødtekst; webversionen giver begge tekster deres egen plads.
+- Om mig viser på mobil overskrift, silhuet og derefter biografi, som i mobilframet.
+- Demoreelen er indsat i den eksisterende lyse filmsektion. VoksenCrap-reklamen og de tre projektkort er bevaret.
+- Figma-teksten “Guide i webappen” stod ved et screenshot af søgningen. Den er rettet til “Søgning efter guides i webappen”.
+- Native afspilningskontroller, pauseknap til hero, skip-link og synligt fokus er tilføjet.
+- Kameraets nye orbit og LCD-overgang erstatter prototypens statiske klikskift. Der kræves stadig kun ét klik.
+
+## Medier og filstørrelser
+
+Originalfilerne i Downloads er ikke ændret. Figma-billeder er downloadet og eksporteret som separate WebP-assets; ingen hel Figma-side bruges som hjemmeside.
+
+GIF-loopet på 9.302.132 byte er konverteret til en lydløs MP4 på 1.553.410 byte. Demoreel-originalen på 120.979.349 byte er konverteret til en særskilt MP4 på 37.443.955 byte med H.264, 1080p og AAC-lyd. Browseren aflæste varigheden til 44,842 sekunder. Store rå Premiere-/Blender-filer og demoreel-originalen er ikke lagt i repoet.
+
+YouTube-linkene blev åbnet i en frisk browser uden login: “Tobias Alstrup Demoreel”, “Reklamefilm” og “Prep din opvasker”. Siderne viste deres afspillere. Det er ikke en kontrol af hele filmens afspilning eller alle lande/netværk. Den lokale demoreel blev afprøvet med afspilning, pause og søgning.
+
+## Kamerageometri og overgang
+
+Den originale `camera_obj_web.glb` på 1.172.956 byte er kopieret uændret. Den indeholder to meshes: `cameraBody` og `cameraLens`. Materialerne er Graphite body og Lens. Der findes ikke et særskilt LCD-mesh.
+
+Modellen centreres ud fra sin world bounding box. Efter centrering er grænserne ca. X ±1,26046, Y ±1,05626, Z ±1,48000. Fronten/objektivet vender mod positiv Z; bagsiden vender mod negativ Z. Front, side og bagside blev renderet og visuelt kontrolleret i Chrome før animationen.
+
+Stråler mod bagsiden bekræftede en flad overflade ved Z −1,43043 med normal mod −Z. En sammenhængende gruppe på 195 trekanter gav LCD-fladens grænser:
+
+| Mål | Minimum | Maksimum |
+| --- | --- | --- |
+| X | 0,03968 | 0,96758 |
+| Y | −0,80355 | 0,00067 |
+| Z | −1,43043 | −1,43043 |
+
+En plane på 0,90 × 0,78 er lagt ved (0,50363; −0,40144; −1,434), med lidt afstand for at undgå z-fighting og plads til den eksisterende ramme. Den viser et komprimeret screenshot af den kodede forside. Det er en diskret tilføjelse oven på en rigtig LCD-flade, ikke en ny kameramodel.
+
+Optag-knappen er HTML og placeres ved projektion af et anker på grebet. Dens placering begrænses på mobil, så den kan trykkes. Synsvinklen flyttes først i en bue mod negativ Z og derefter vinkelret mod skærmens centrum. Den fysiske model står stille. `smoothstep` giver en rolig start og landing. Skærmens hjørner projiceres til DOM til den sidste korte udvidelse. HTML-forsiden ligger klar under overlayet.
+
+Fallback-billedet vises under indlæsning og ved fejl. Introen kan springes over før modellen er klar. Reduceret bevægelse åbner forsiden direkte og undgår modeldownload. Fokus er begrænset til introens kontroller med `inert` på indholdet. Der er en 12-sekunders load-timeout og sikre opslag i sessionStorage. GPU-ressourcer frigives efter introen.
+
+## Reelle kontroller og iterationer
+
+HTML-validatoren fandt først små bogstaver i DOCTYPE; det blev rettet i alle sider. Browserkontrollen fandt et manglende favicon-kald; et eksisterende lokalt kamerabillede bruges nu som favicon. Den første CSS-kontrol forsøgte at validere `font-display` som en almindelig property; kontrollen er rettet til at behandle `@font-face` som descriptors.
+
+Den visuelle gennemgang førte til korrekt rækkefølge af portrættet på mobil og mere afdæmpet gulv/lys i 3D-scenen. Det er tekniske og visuelle iterationer foretaget af Codex. De kommer ikke fra en brugertest. Se testnoter for afprøvede flows, begrænsninger og næste trin.
+
+En ekstra kontrol ved 200% tekst og 320 px fandt lange ord og brede videoknapper på casesiderne. `overflow-wrap: anywhere`, en maksimal knapbredde og en fleksibel videokolonne rettede problemet. Efterkontrollen af alle syv sider fandt ingen vandret overflow. Mobilens oprindelige kamerabillede blev også hentet fra 1:279 og tilføjet i `picture`, så loading/fallback følger mobilens design.
+
+Første lokale kodecommit: `b5b5664` (“Byg filmisk portfolio med cases, video og kameraintro”). Commit blev afgrænset til implementeringen med `--only`, så Tobias' allerede staged og efterfølgende ændrede `Agents.md` ikke blev taget med eller overskrevet. Dokumentation gemmes separat. Der er ikke pushet.
+
+En afsluttende kodegennemgang fandt, at GPU'en tidligere blev oprettet, mens modeldownload stadig ventede. Modelhentningen er nu flyttet foran renderer-oprettelsen og bruger en AbortController. Spring-over og timeout afbryder download, og eventuelle allerede oprettede GPU-ressourcer bliver frigivet. Intro og timeout blev afprøvet igen efter rettelsen.
+
+## AI-brug til eksamen
+
+Eksempel på Tobias' prompt: “Byg en flersidet, statisk hjemmeside i semantisk HTML5, CSS og almindelig JavaScript” og “Behold de nye tekster fra Figma”. Codex hentede designet, skrev kode, komprimerede særskilte webmedier og gennemførte tekniske kontroller. Tobias' valg af målgruppe, cases, tekst, materialer og filmisk retning er grundlaget. Codex har ikke skabt erhvervserfaring, interviewindsigter eller brugertestobservationer.
+
+Et kodeeksempel til den mundtlige prøve er Grid-layoutet i `.project-grid`: én kolonne på mobil, to kolonner fra 48rem, hvor hovedcasen spænder over to rækker. Et andet er `inert`/fokus før og efter kameraovergangen. De kan forklares ud fra den konkrete kode i stedet for en generel AI-beskrivelse.
