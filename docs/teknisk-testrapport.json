@@ -392,5 +392,29 @@
     "Oprindelig GLB indlæses. EOS R8 og tidligere Figma-loadingbillede indlæses ikke. Spring-over virker.",
     "Afbrudt original-modeldownload: fallback og Åbn portfolio virker.",
     "Originalmodellen har eksisterende UV-koordinater (interval 0.00–1.00); bump-teksturen bruger dem."
-  ]
+  ],
+  "senesteTekstureretBlenderKamera": {
+    "bytes": 9446072,
+    "textures": [
+      {
+        "name": "normal-original",
+        "width": 2048,
+        "height": 2048,
+        "bytes": 195497
+      },
+      {
+        "name": "diffuse-original",
+        "width": 2048,
+        "height": 2048,
+        "bytes": 305193
+      }
+    ],
+    "normalScale": 0,
+    "flows": [
+      "desktop: originalteksturer, orbit og LCD-overgang uden browserfejl. Ingen gammel model, syntetisk tekstur eller Figma-loadingbillede indlæst.",
+      "mobil: originalteksturer, orbit og LCD-overgang uden browserfejl. Ingen gammel model, syntetisk tekstur eller Figma-loadingbillede indlæst.",
+      "Afbrudt tekstureret GLB: fallback åbner portfolioen.",
+      "Reduceret bevægelse: forsiden åbner uden modeldownload."
+    ]
+  }
 }

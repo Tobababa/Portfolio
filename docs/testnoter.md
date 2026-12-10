@@ -1,6 +1,12 @@
 # Testnoter — 10. december 2026
 
-## Seneste efterkontrol: oprindeligt kamera og mail
+## Seneste efterkontrol: teksturer fra EOSR8.blend
+
+Den aktive GLB indeholder de to originale billedtyper fra Blender: farve og normal map. Begge blev kontrolleret til 2048 × 2048 pixels som indlejrede JPEG-data; ingen eksterne teksturfiler kræves. Kildens normalstyrke 0 er bevaret. Front, side og bagside blev visuelt gennemgået med synlige kilde-logoer og mærker.
+
+Normal intro og LCD-overgang blev afprøvet ved 1440 × 900 og 390 × 844 uden browserfejl. Ingen tidligere kameramodel, syntetisk tekstur eller gammelt Figma-loadingbillede indlæses. Afbrudt modeldownload åbner fungerende fallback. Reduceret bevægelse åbner forsiden uden GLB-download. Dette er teknisk efterkontrol, ikke en ny brugertest.
+
+## Tidligere efterkontrol: oprindeligt kamera og mail
 
 Originalmodellens intro og LCD-overgang er igen afprøvet på desktop og mobil uden browserfejl. Modeldownload og fallback er kontrolleret. Ingen EOS R8-model eller gamle Figma-loadingbilleder hentes. Mailto-linket på Om mig og Kontakt er kontrolleret ved 320, 390, 768 og 1440 px, også med 200% tekst: ingen vandret overflow. Ingen mail blev sendt. Kamerahusets fine bump-tekstur blev visuelt gennemgået i browseren.
 

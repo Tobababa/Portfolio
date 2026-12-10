@@ -1,6 +1,16 @@
 # Udviklingslog — 10. december 2026
 
-## Seneste rettelse: oprindeligt kamera og bekræftet mail
+## Seneste rettelse: tekstureret EOS R8 fra Blender
+
+Tobias leverede `EOSR8.blend` og bad udtrykkeligt om versionen med teksturer. Filen blev åbnet lokalt i en midlertidig portabel Blender 5.1.2 med autoexec slået fra. Den indeholder ét synligt kameramesh, R8, med 147.792 vertices og 290.811 polygoner. Materialet har koblet farvetekstur og normal map, begge pakket ind i filen som én UV-tile (1001) i 8192 × 8192 pixels. Dermed var de rigtige kildebilleder tilgængelige.
+
+`scripts/export-textured-camera.py` udtrækker de pakkede billeder til tmp og erstatter kun billederne i hukommelsen med 2048 × 2048 webudgaver. De oprindelige UV-koordinater, geometri og materialeværdier bevares. Normal-map-styrken er 0 i kildens materiale og er bevaret. Kilden gemmes ikke om. GLB-eksporten indeholder to JPEG-billeder uden eksterne billedstier og fylder 9.446.072 byte. Der bruges ingen syntetisk bump-tekstur på denne udgave.
+
+Front, side og bagside blev visuelt kontrolleret før integration. Efter centrering har modellen grænser ca. X ±1,5, Y ±1,00001 og Z ±1,14634. De fem raycasts på skærmpanelet bekræftede den tidligere R8-kalibrering. Modellen viser bagsiden af den lukkede skærm; portfolioens visning tilføjes på en plane over dette panel ved (0,36; −0,345; −0,925), 1,64 × 0,90. Der er ikke modelleret en åbning af den fysiske skærm.
+
+Begge indlejrede billeder blev kontrolleret direkte i GLB: 2048 × 2048. Browseren blev kontrolleret på desktop og mobil: teksturerne er synlige med logoer, mærker og grebets overflade, og orbit/LCD-overgangen afsluttes uden browserfejl. Fallback ved afbrudt modeldownload og direkte adgang ved reduceret bevægelse virker. Teksturer og ImageBitmap-data frigives efter afslutning.
+
+## Tidligere rettelse: oprindeligt kamera og bekræftet mail
 
 Tobias fravalgte EOS R8-modellen og bad om det gamle kamera igen. `camera_obj_web.glb` og dets målte LCD-koordinater er genaktiveret; originalfilen er ikke ændret. Grebsankeret er også sat tilbage. Det tidligere Figma-loadingbillede er fortsat fjernet, og knappen hedder stadig Åbn portfolio. Indlejrede videoer er bevaret.
 

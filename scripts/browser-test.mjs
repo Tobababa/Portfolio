@@ -59,7 +59,9 @@ try {
       assert.equal(result.language, "da");
       if (["om-mig.html", "kontakt.html"].includes(file)) {
         assert.equal(
-          await page.getByRole("link", { name: "toa004@edu.zealand.dk", exact: true }).getAttribute("href"),
+          await page
+            .getByRole("link", { name: "toa004@edu.zealand.dk", exact: true })
+            .getAttribute("href"),
           "mailto:toa004@edu.zealand.dk",
         );
       }
@@ -216,9 +218,9 @@ try {
     const p = await ctx.newPage();
     p.on("pageerror", (e) => errors.push(e.message));
     if (mode === "failure")
-      await p.route("**/camera_obj_web.glb", (r) => r.abort());
+      await p.route("**/eos-r8-textured.glb", (r) => r.abort());
     if (mode === "loading")
-      await p.route("**/camera_obj_web.glb", async (r) => {
+      await p.route("**/eos-r8-textured.glb", async (r) => {
         await new Promise((resolve) => setTimeout(resolve, 1500));
         await r.abort().catch(() => {});
       });
