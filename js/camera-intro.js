@@ -8,6 +8,7 @@ const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 let state = "loading";
 let scene;
 let loadTimer;
+let loadController;
 const sessionKey = "tobias-portfolio-intro-seen";
 function wasSeen() {
   try {
@@ -24,6 +25,7 @@ function finish() {
   if (state === "finished") return;
   setState("finished");
   clearTimeout(loadTimer);
+  loadController?.abort();
   scene?.dispose();
   try {
     sessionStorage.setItem(sessionKey, "yes");
@@ -48,6 +50,7 @@ function finish() {
 function fallback() {
   if (state === "finished" || state === "animating") return;
   setState("fallback");
+  loadController?.abort();
   scene?.dispose();
   status.textContent = "Åbn portfolioen med Optag, eller spring introen over.";
 }
@@ -99,6 +102,7 @@ async function initialize() {
     if (reducedMotion.matches) finish();
   });
   loadTimer = window.setTimeout(fallback, 12000);
+  loadController = new AbortController();
   try {
     const { createCameraScene } = await import("./camera-scene.js");
     if (state !== "loading") return;
@@ -106,6 +110,7 @@ async function initialize() {
       intro.querySelector(".camera-stage"),
       recordButton,
       () => (state === "animating" ? finish() : fallback()),
+      loadController.signal,
     );
     if (state !== "loading") {
       scene.dispose();

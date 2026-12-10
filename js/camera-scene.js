@@ -6,7 +6,19 @@ const smooth = (value) => {
   return t * t * (3 - 2 * t);
 };
 
-export async function createCameraScene(container, button, onFailure) {
+export async function createCameraScene(container, button, onFailure, signal) {
+  // Indlæs før GPU-oprettelse, så skip/timeout kan afbryde uden en skjult renderer.
+  const modelURL = new URL(
+    "../assets/models/camera_obj_web.glb",
+    import.meta.url,
+  );
+  const response = await fetch(modelURL, { signal });
+  if (!response.ok) throw new Error("Kameramodellen kunne ikke hentes");
+  const data = await response.arrayBuffer();
+  const model = (
+    await new GLTFLoader().parseAsync(data, new URL(".", modelURL).href)
+  ).scene;
+  if (signal?.aborted) throw new Error("Intro afbrudt");
   let disposed = false;
   let frameId;
   let animationStart;
@@ -72,19 +84,6 @@ export async function createCameraScene(container, button, onFailure) {
   pmrem.dispose();
   environment.dispose();
 
-  let model;
-  try {
-    model = (
-      await new GLTFLoader().loadAsync(
-        new URL("../assets/models/camera_obj_web.glb", import.meta.url).href,
-      )
-    ).scene;
-  } catch (error) {
-    renderer.dispose();
-    environmentTarget.dispose();
-    renderer.domElement.remove();
-    throw error;
-  }
   model.updateMatrixWorld(true);
   const originalBox = new THREE.Box3().setFromObject(model);
   model.position.sub(originalBox.getCenter(new THREE.Vector3()));
@@ -128,6 +127,7 @@ export async function createCameraScene(container, button, onFailure) {
     innerWidth < 768
       ? "assets/images/lcd-mobile.webp"
       : "assets/images/lcd-desktop.webp";
+  signal?.addEventListener("abort", dispose, { once: true });
   try {
     previewTexture = await new THREE.TextureLoader().loadAsync(previewURL);
     previewTexture.colorSpace = THREE.SRGBColorSpace;
@@ -145,6 +145,10 @@ export async function createCameraScene(container, button, onFailure) {
     screen.material.needsUpdate = true;
   } catch (error) {
     screen.material.color.set("#101821");
+  }
+  if (disposed || signal?.aborted) {
+    previewTexture?.dispose();
+    throw new Error("Intro afbrudt");
   }
 
   const look = new THREE.Vector3();
