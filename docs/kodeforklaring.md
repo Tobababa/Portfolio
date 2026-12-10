@@ -10,7 +10,9 @@ Et link som `<a href="voksencrap.html">` åbner en anden side. Browseren kan der
 
 Farverne er samlet i `:root`, for eksempel `--red`. Alle primære knapper bruger den samme `.btn`, så en ændring ikke skal gentages mange steder.
 
-Grundlayoutet passer til mobil. Ved `@media (min-width:48rem)` får der plads til flere kolonner. Grid bruges til projektkort og billedgallerier. Flexbox bruges til navigation og knapper på en række. `minmax(0,1fr)` lader en kolonne blive smal uden at presse siden ud over skærmen. `max-width` holder teksten læsbar på store skærme. `clamp()` giver en skriftstørrelse, der kan vokse mellem en minimums- og maksimumsstørrelse.
+Grundlayoutet passer til mobil. Header og Om mig tilpasses fra 48rem. Filmsektionen og projektoversigten får sidekolonner fra 64rem, når der er plads til teksten. Grid bruges til projektkort og billedgallerier. Flexbox bruges til navigation og knapper på en række. `minmax(0,1fr)` lader en kolonne blive smal uden at presse siden ud over skærmen. `max-width` holder teksten læsbar på store skærme. `clamp()` giver en skriftstørrelse, der kan vokse mellem en minimums- og maksimumsstørrelse.
+
+Sidewrapperen bruger Flexbox i lodret retning og har mindst vinduets højde. `main` vokser ind i den ledige plads. Derfor følger footeren efter indholdet og når bunden, også når siden kun har lidt tekst. `100dvh` følger højden på mobilens synlige vindue.
 
 Heroens billede og mørke gradient ligger bag teksten. De er placeret absolut, fordi de er visuelle lag. Resten af sidens indhold ligger i normalt dokumentflow, så længere tekst skubber det næste indhold ned i stedet for at overlappe det.
 

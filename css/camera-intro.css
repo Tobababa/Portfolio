@@ -46,6 +46,7 @@
   gap: 1.6rem;
   min-height: 64px;
   min-width: 151px;
+  max-width: calc(100% - var(--gutter) * 2);
   padding: 1rem 1.5rem;
   border: 0;
   border-radius: 8px;

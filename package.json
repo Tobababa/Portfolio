@@ -22,6 +22,7 @@
     "start": "node scripts/serve.mjs",
     "check": "node scripts/check.mjs",
     "test": "node scripts/browser-test.mjs",
-    "package": "node scripts/package-site.mjs"
+    "package": "node scripts/package-site.mjs",
+    "test:responsive": "node scripts/responsive-test.mjs"
   }
 }

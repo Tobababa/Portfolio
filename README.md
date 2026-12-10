@@ -16,6 +16,7 @@ npm start
 ```sh
 npm run check
 npm test
+npm run test:responsive
 npm run package
 ```
 
@@ -47,9 +48,9 @@ HTML-filerne indeholder deres eget indhold og navigation. Der kræves ikke JavaS
 
 ## Kameraet
 
-Ny session viser EOS R8-kameraet fra Blender-filen med dets originale teksturer med HTML-knappen “Åbn portfolio”. Under indlæsning vises kun den mørke baggrund, status og spring-over; det gamle Figma-kamerabillede er fjernet fra introen. Ét klik flytter synsvinklen omkring det stationære kamera, retter den mod LCD'en og bevæger den tættere på. En kort DOM-overgang udvider skærmens projicerede kanter til viewporten. Den allerede renderede HTML-forside afsløres. Hele forløbet varer ca. 3,2 sekunder plus en fade på 0,28 sekunder.
+Ny session viser igen det oprindelige kamera med HTML-knappen “Åbn portfolio”. Under indlæsning vises kun den mørke baggrund, status og spring-over; det gamle Figma-kamerabillede er fjernet fra introen. Ét klik flytter synsvinklen omkring det stationære kamera, retter den mod LCD'en og bevæger den tættere på. En kort DOM-overgang udvider skærmens projicerede kanter til viewporten. Den allerede renderede HTML-forside afsløres. Hele forløbet varer ca. 3,2 sekunder plus en fade på 0,28 sekunder.
 
-Aktiv model er `assets/models/eos-r8-textured.glb`, eksporteret fra Tobias' `EOSR8.blend`. Farvetekstur og normal map er pakket ind i GLB-filen. Kildens materialeværdier er bevaret, herunder normalstyrken 0. Den tidligere syntetiske bump-tekstur bruges ikke til denne model. Modellen viser den lukkede skærms bagside; portfolio-previewet ligger på en tilføjet plane over skærmpanelet. Ankeret er kontrolleret med raycasts. Originale billedteksturer og GPU-ressourcer frigives efter introen.
+Aktiv model er igen `assets/models/camera_obj_web.glb`, med det oprindelige kameras målte LCD-flade og grebsanker. Den fine overfladestruktur fra `js/camera-materials.js` bruges på kamerahuset. EOS R8-forsøgene er bevaret som historik og indlæses ikke. Animation, spring-over, indlejret video og kontaktmail er bevaret.
 
 Introen bruger tilstandene `loading`, `ready`, `animating`, `finished` og `fallback`. Spring-over og Escape virker under indlæsning og animation. WebGL-/modelfejl beholder den mørke baggrund med status og fungerende adgang til forsiden. En timeout på 12 sekunder skifter til fallback. Ved reduceret bevægelse vises indholdet direkte, og hverken modellen eller hero-videoen hentes automatisk. SessionStorage undgår gentagelse; opslag er beskyttet mod blokeret lager. Hjem-links bruger `index.html#forside` og springer også introen over. En frisk session uden dette hash starter forfra.
 
@@ -94,7 +95,7 @@ node scripts/prepare-eos-model.mjs "C:/Users/Tobab/Downloads/EOSR8.obj"
 
 Tobias har oplyst `toa004@edu.zealand.dk`. Adressen er indsat som rigtigt mailto-link på både Om mig og Kontakt. Kontaktpladsholderen er fjernet.
 
-## Aktiv EOS R8 fra Blender med originale teksturer
+## Tidligere EOS R8 fra Blender — ikke aktivt
 
 `EOSR8.blend` indeholder ét synligt kameramesh (`R8`) med farvetekstur og normal map pakket i filen som en enkelt UV-tile. Begge kildebilleder er 8192 × 8192 pixels. Webudgaven bruger særskilte 2048 × 2048 JPEG-udgaver, indlejret i `assets/models/eos-r8-textured.glb` (9.446.072 byte). UV-mapping, kildegeometri og materialernes eksisterende værdier bevares. Blender-originalen gemmes ikke om. Tidligere kameraudgaver er bevaret som historik.
 
@@ -105,3 +106,11 @@ blender --background --factory-startup --disable-autoexec "C:/Users/Tobab/Downlo
 ```
 
 Blender er kun nødvendig til at genskabe modellen. Den lokale portable kopi og midlertidigt udtrukne teksturer ligger i `tmp/`, som hverken indgår i Git eller uploadmappen.
+
+## Responsivitet og footer
+
+`#site-content` er en lodret Flexbox med mindst vinduets aktuelle højde (`100dvh` med `100vh` som fallback). Hovedindholdet fylder den ledige plads, så footeren når bunden på korte sider. Footeren følger indholdet på lange sider. Det fjerner den lyse stribe, der tidligere lå under footeren.
+
+Filmsektion, projektkort og større gallerier skifter til sidekolonner fra 64rem (normalt 1024 px), så tabletvisningen har plads til tekst og billeder. Projektoverskrifter skalerer med `clamp()`, og kun hovedkortet får hovedkortets skriftstørrelse. Header og Om mig har fortsat deres egne tilpasninger fra 48rem.
+
+`npm run test:responsive` afprøver alle syv sider ved ni kombinationer af bredde og højde (320–2560 px, inklusive liggende mobil). Kontrollen kræver den lokale server og Chrome. Den kontrollerer blandt andet footerens bredde og placering samt vandret overflow.

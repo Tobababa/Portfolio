@@ -1,6 +1,18 @@
 # Udviklingslog — 10. december 2026
 
-## Seneste rettelse: tekstureret EOS R8 fra Blender
+## Seneste rettelse: gammelt kamera og footer/responsivitet
+
+Tobias bad om det oprindelige kamera igen og rapporterede, at footerens baggrund ikke nåede bunden. Originalmodellen og dens LCD-/grebsankre er genaktiveret med den tidligere fine bump-tekstur. EOS R8-filerne er bevaret som historik.
+
+Fejlen blev reproduceret på Kontakt før rettelsen. Der var ca. 37 px lys stribe ved 390 × 844, 152 px ved 768 × 1024, 19 px ved 1440 × 900 og 172 px ved 1920 × 1080. Årsagen var en side, der ikke fyldte viewporten, og kontaktsektionens vilkårlige minimumshøjde på 65svh.
+
+`#site-content` bruger nu en lodret Flexbox med min-height 100vh/100dvh. Main vokser med flex: 1 0 auto, og header/footer bevarer deres indholdshøjde. Body har samme mørke baggrund som footeren. Kontaktsektionens særlige minimumshøjde er fjernet. Footerens faktisk målte underkant når nu viewportens bund ved sidens slutning; rettelsen består altså af layout, ikke kun en baggrundsfarve.
+
+Tabletvisningen afslørede desuden en forkert selector: `.project-card:first-child h3` matchede alle kort på projektoversigten, fordi hvert link er første barn i sit article. Hovedkortets selector er nu afgrænset, og titler bruger clamp(). Filmsektion, projektgrid, brede gallerier og casevideoer får først sidekolonner fra 64rem. Det løser den delte Tattooshop-titel og meget smalle videotekst ved 768/820 px. Introknappen har også fået maksimal bredde.
+
+Browserkontrol: 63 kombinationer af syv sider og ni viewportstørrelser, alle med footer i fuld bredde til bunden og uden vandret overflow. 28 yderligere kombinationer med 200% tekst bestod samme kontrol. Ingen delte projektkorttitler i normal tekststørrelse. Skip-link og originalkameraets intro blev afprøvet i stående og liggende mobilformat. Dette er teknisk efterkontrol efter Tobias' egen observation, ikke en ny målgruppebrugertest.
+
+## Tidligere rettelse: tekstureret EOS R8 fra Blender
 
 Tobias leverede `EOSR8.blend` og bad udtrykkeligt om versionen med teksturer. Filen blev åbnet lokalt i en midlertidig portabel Blender 5.1.2 med autoexec slået fra. Den indeholder ét synligt kameramesh, R8, med 147.792 vertices og 290.811 polygoner. Materialet har koblet farvetekstur og normal map, begge pakket ind i filen som én UV-tile (1001) i 8192 × 8192 pixels. Dermed var de rigtige kildebilleder tilgængelige.
 

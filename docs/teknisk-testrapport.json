@@ -416,5 +416,909 @@
       "Afbrudt tekstureret GLB: fallback åbner portfolioen.",
       "Reduceret bevægelse: forsiden åbner uden modeldownload."
     ]
+  },
+  "senesteResponsivitetOgFooter": {
+    "before": [
+      {
+        "width": 390,
+        "height": 844,
+        "documentHeight": 844,
+        "footerBottom": 807.390625,
+        "gapBelowFooter": 36.609375
+      },
+      {
+        "width": 768,
+        "height": 1024,
+        "documentHeight": 1024,
+        "footerBottom": 872.09375,
+        "gapBelowFooter": 151.90625
+      },
+      {
+        "width": 1440,
+        "height": 900,
+        "documentHeight": 900,
+        "footerBottom": 880.578125,
+        "gapBelowFooter": 19.421875
+      },
+      {
+        "width": 1920,
+        "height": 1080,
+        "documentHeight": 1080,
+        "footerBottom": 908.5,
+        "gapBelowFooter": 171.5
+      }
+    ],
+    "after": [
+      {
+        "file": "index.html",
+        "width": 320,
+        "height": 568,
+        "overflow": false,
+        "footerGap": -0.03125,
+        "footerLeft": 0,
+        "footerRight": 320,
+        "cardTitles": [
+          {
+            "text": "VoksenCrap\n                    ↗",
+            "lines": 0.9872004357298475
+          },
+          {
+            "text": "Tattooshop\n                    ↗",
+            "lines": 0.9872004357298475
+          },
+          {
+            "text": "Vibe-N\n                    ↗",
+            "lines": 0.9872004357298475
+          }
+        ]
+      },
+      {
+        "file": "projekter.html",
+        "width": 320,
+        "height": 568,
+        "overflow": false,
+        "footerGap": 0.0625,
+        "footerLeft": 0,
+        "footerRight": 320,
+        "cardTitles": [
+          {
+            "text": "VoksenCrap\n                    ↗",
+            "lines": 0.9872004357298475
+          },
+          {
+            "text": "Tattooshop\n                    ↗",
+            "lines": 0.9872004357298475
+          },
+          {
+            "text": "Vibe-N\n                    ↗",
+            "lines": 0.9872004357298475
+          }
+        ]
+      },
+      {
+        "file": "voksencrap.html",
+        "width": 320,
+        "height": 568,
+        "overflow": false,
+        "footerGap": 0.453125,
+        "footerLeft": 0,
+        "footerRight": 320,
+        "cardTitles": []
+      },
+      {
+        "file": "tattooshop.html",
+        "width": 320,
+        "height": 568,
+        "overflow": false,
+        "footerGap": -0.109375,
+        "footerLeft": 0,
+        "footerRight": 320,
+        "cardTitles": []
+      },
+      {
+        "file": "vibe-n.html",
+        "width": 320,
+        "height": 568,
+        "overflow": false,
+        "footerGap": -0.140625,
+        "footerLeft": 0,
+        "footerRight": 320,
+        "cardTitles": []
+      },
+      {
+        "file": "om-mig.html",
+        "width": 320,
+        "height": 568,
+        "overflow": false,
+        "footerGap": -0.34375,
+        "footerLeft": 0,
+        "footerRight": 320,
+        "cardTitles": []
+      },
+      {
+        "file": "kontakt.html",
+        "width": 320,
+        "height": 568,
+        "overflow": false,
+        "footerGap": 0.4375,
+        "footerLeft": 0,
+        "footerRight": 320,
+        "cardTitles": []
+      },
+      {
+        "file": "index.html",
+        "width": 390,
+        "height": 844,
+        "overflow": false,
+        "footerGap": -0.0625,
+        "footerLeft": 0,
+        "footerRight": 390,
+        "cardTitles": [
+          {
+            "text": "VoksenCrap\n                    ↗",
+            "lines": 0.9872004357298475
+          },
+          {
+            "text": "Tattooshop\n                    ↗",
+            "lines": 0.9872004357298475
+          },
+          {
+            "text": "Vibe-N\n                    ↗",
+            "lines": 0.9872004357298475
+          }
+        ]
+      },
+      {
+        "file": "projekter.html",
+        "width": 390,
+        "height": 844,
+        "overflow": false,
+        "footerGap": 0.0625,
+        "footerLeft": 0,
+        "footerRight": 390,
+        "cardTitles": [
+          {
+            "text": "VoksenCrap\n                    ↗",
+            "lines": 0.9872004357298475
+          },
+          {
+            "text": "Tattooshop\n                    ↗",
+            "lines": 0.9872004357298475
+          },
+          {
+            "text": "Vibe-N\n                    ↗",
+            "lines": 0.9872004357298475
+          }
+        ]
+      },
+      {
+        "file": "voksencrap.html",
+        "width": 390,
+        "height": 844,
+        "overflow": false,
+        "footerGap": -0.09375,
+        "footerLeft": 0,
+        "footerRight": 390,
+        "cardTitles": []
+      },
+      {
+        "file": "tattooshop.html",
+        "width": 390,
+        "height": 844,
+        "overflow": false,
+        "footerGap": 0.125,
+        "footerLeft": 0,
+        "footerRight": 390,
+        "cardTitles": []
+      },
+      {
+        "file": "vibe-n.html",
+        "width": 390,
+        "height": 844,
+        "overflow": false,
+        "footerGap": -0.34375,
+        "footerLeft": 0,
+        "footerRight": 390,
+        "cardTitles": []
+      },
+      {
+        "file": "om-mig.html",
+        "width": 390,
+        "height": 844,
+        "overflow": false,
+        "footerGap": 0.15625,
+        "footerLeft": 0,
+        "footerRight": 390,
+        "cardTitles": []
+      },
+      {
+        "file": "kontakt.html",
+        "width": 390,
+        "height": 844,
+        "overflow": false,
+        "footerGap": 0,
+        "footerLeft": 0,
+        "footerRight": 390,
+        "cardTitles": []
+      },
+      {
+        "file": "index.html",
+        "width": 568,
+        "height": 320,
+        "overflow": false,
+        "footerGap": 0.5,
+        "footerLeft": 0,
+        "footerRight": 568,
+        "cardTitles": [
+          {
+            "text": "VoksenCrap\n                    ↗",
+            "lines": 0.9872004357298475
+          },
+          {
+            "text": "Tattooshop\n                    ↗",
+            "lines": 0.9872004357298475
+          },
+          {
+            "text": "Vibe-N\n                    ↗",
+            "lines": 0.9872004357298475
+          }
+        ]
+      },
+      {
+        "file": "projekter.html",
+        "width": 568,
+        "height": 320,
+        "overflow": false,
+        "footerGap": -0.046875,
+        "footerLeft": 0,
+        "footerRight": 568,
+        "cardTitles": [
+          {
+            "text": "VoksenCrap\n                    ↗",
+            "lines": 0.9872004357298475
+          },
+          {
+            "text": "Tattooshop\n                    ↗",
+            "lines": 0.9872004357298475
+          },
+          {
+            "text": "Vibe-N\n                    ↗",
+            "lines": 0.9872004357298475
+          }
+        ]
+      },
+      {
+        "file": "voksencrap.html",
+        "width": 568,
+        "height": 320,
+        "overflow": false,
+        "footerGap": -0.453125,
+        "footerLeft": 0,
+        "footerRight": 568,
+        "cardTitles": []
+      },
+      {
+        "file": "tattooshop.html",
+        "width": 568,
+        "height": 320,
+        "overflow": false,
+        "footerGap": -0.453125,
+        "footerLeft": 0,
+        "footerRight": 568,
+        "cardTitles": []
+      },
+      {
+        "file": "vibe-n.html",
+        "width": 568,
+        "height": 320,
+        "overflow": false,
+        "footerGap": 0.453125,
+        "footerLeft": 0,
+        "footerRight": 568,
+        "cardTitles": []
+      },
+      {
+        "file": "om-mig.html",
+        "width": 568,
+        "height": 320,
+        "overflow": false,
+        "footerGap": -0.0625,
+        "footerLeft": 0,
+        "footerRight": 568,
+        "cardTitles": []
+      },
+      {
+        "file": "kontakt.html",
+        "width": 568,
+        "height": 320,
+        "overflow": false,
+        "footerGap": 0.4375,
+        "footerLeft": 0,
+        "footerRight": 568,
+        "cardTitles": []
+      },
+      {
+        "file": "index.html",
+        "width": 768,
+        "height": 1024,
+        "overflow": false,
+        "footerGap": -0.3125,
+        "footerLeft": 0,
+        "footerRight": 768,
+        "cardTitles": [
+          {
+            "text": "VoksenCrap\n                    ↗",
+            "lines": 1.0127314814814814
+          },
+          {
+            "text": "Tattooshop\n                    ↗",
+            "lines": 1.0030864197530864
+          },
+          {
+            "text": "Vibe-N\n                    ↗",
+            "lines": 1.0030864197530864
+          }
+        ]
+      },
+      {
+        "file": "projekter.html",
+        "width": 768,
+        "height": 1024,
+        "overflow": false,
+        "footerGap": 0.28125,
+        "footerLeft": 0,
+        "footerRight": 768,
+        "cardTitles": [
+          {
+            "text": "VoksenCrap\n                    ↗",
+            "lines": 1.0127314814814814
+          },
+          {
+            "text": "Tattooshop\n                    ↗",
+            "lines": 1.0030864197530864
+          },
+          {
+            "text": "Vibe-N\n                    ↗",
+            "lines": 1.0030864197530864
+          }
+        ]
+      },
+      {
+        "file": "voksencrap.html",
+        "width": 768,
+        "height": 1024,
+        "overflow": false,
+        "footerGap": 0.375,
+        "footerLeft": 0,
+        "footerRight": 768,
+        "cardTitles": []
+      },
+      {
+        "file": "tattooshop.html",
+        "width": 768,
+        "height": 1024,
+        "overflow": false,
+        "footerGap": -0.234375,
+        "footerLeft": 0,
+        "footerRight": 768,
+        "cardTitles": []
+      },
+      {
+        "file": "vibe-n.html",
+        "width": 768,
+        "height": 1024,
+        "overflow": false,
+        "footerGap": 0.0625,
+        "footerLeft": 0,
+        "footerRight": 768,
+        "cardTitles": []
+      },
+      {
+        "file": "om-mig.html",
+        "width": 768,
+        "height": 1024,
+        "overflow": false,
+        "footerGap": 0.078125,
+        "footerLeft": 0,
+        "footerRight": 768,
+        "cardTitles": []
+      },
+      {
+        "file": "kontakt.html",
+        "width": 768,
+        "height": 1024,
+        "overflow": false,
+        "footerGap": 0,
+        "footerLeft": 0,
+        "footerRight": 768,
+        "cardTitles": []
+      },
+      {
+        "file": "index.html",
+        "width": 820,
+        "height": 1180,
+        "overflow": false,
+        "footerGap": 0.28125,
+        "footerLeft": 0,
+        "footerRight": 820,
+        "cardTitles": [
+          {
+            "text": "VoksenCrap\n                    ↗",
+            "lines": 1.0127314814814814
+          },
+          {
+            "text": "Tattooshop\n                    ↗",
+            "lines": 1.0030864197530864
+          },
+          {
+            "text": "Vibe-N\n                    ↗",
+            "lines": 1.0030864197530864
+          }
+        ]
+      },
+      {
+        "file": "projekter.html",
+        "width": 820,
+        "height": 1180,
+        "overflow": false,
+        "footerGap": -0.28125,
+        "footerLeft": 0,
+        "footerRight": 820,
+        "cardTitles": [
+          {
+            "text": "VoksenCrap\n                    ↗",
+            "lines": 1.0127314814814814
+          },
+          {
+            "text": "Tattooshop\n                    ↗",
+            "lines": 1.0030864197530864
+          },
+          {
+            "text": "Vibe-N\n                    ↗",
+            "lines": 1.0030864197530864
+          }
+        ]
+      },
+      {
+        "file": "voksencrap.html",
+        "width": 820,
+        "height": 1180,
+        "overflow": false,
+        "footerGap": -0.40625,
+        "footerLeft": 0,
+        "footerRight": 820,
+        "cardTitles": []
+      },
+      {
+        "file": "tattooshop.html",
+        "width": 820,
+        "height": 1180,
+        "overflow": false,
+        "footerGap": -0.234375,
+        "footerLeft": 0,
+        "footerRight": 820,
+        "cardTitles": []
+      },
+      {
+        "file": "vibe-n.html",
+        "width": 820,
+        "height": 1180,
+        "overflow": false,
+        "footerGap": 0.0625,
+        "footerLeft": 0,
+        "footerRight": 820,
+        "cardTitles": []
+      },
+      {
+        "file": "om-mig.html",
+        "width": 820,
+        "height": 1180,
+        "overflow": false,
+        "footerGap": 0.40625,
+        "footerLeft": 0,
+        "footerRight": 820,
+        "cardTitles": []
+      },
+      {
+        "file": "kontakt.html",
+        "width": 820,
+        "height": 1180,
+        "overflow": false,
+        "footerGap": 0,
+        "footerLeft": 0,
+        "footerRight": 820,
+        "cardTitles": []
+      },
+      {
+        "file": "index.html",
+        "width": 1024,
+        "height": 768,
+        "overflow": false,
+        "footerGap": -0.140625,
+        "footerLeft": 0,
+        "footerRight": 1024,
+        "cardTitles": [
+          {
+            "text": "VoksenCrap\n                    ↗",
+            "lines": 1.0127314814814814
+          },
+          {
+            "text": "Tattooshop\n                    ↗",
+            "lines": 1.0030864197530864
+          },
+          {
+            "text": "Vibe-N\n                    ↗",
+            "lines": 1.0030864197530864
+          }
+        ]
+      },
+      {
+        "file": "projekter.html",
+        "width": 1024,
+        "height": 768,
+        "overflow": false,
+        "footerGap": 0.125,
+        "footerLeft": 0,
+        "footerRight": 1024,
+        "cardTitles": [
+          {
+            "text": "VoksenCrap\n                    ↗",
+            "lines": 1.0127314814814814
+          },
+          {
+            "text": "Tattooshop\n                    ↗",
+            "lines": 1.0030864197530864
+          },
+          {
+            "text": "Vibe-N\n                    ↗",
+            "lines": 1.0030864197530864
+          }
+        ]
+      },
+      {
+        "file": "voksencrap.html",
+        "width": 1024,
+        "height": 768,
+        "overflow": false,
+        "footerGap": -0.203125,
+        "footerLeft": 0,
+        "footerRight": 1024,
+        "cardTitles": []
+      },
+      {
+        "file": "tattooshop.html",
+        "width": 1024,
+        "height": 768,
+        "overflow": false,
+        "footerGap": 0.140625,
+        "footerLeft": 0,
+        "footerRight": 1024,
+        "cardTitles": []
+      },
+      {
+        "file": "vibe-n.html",
+        "width": 1024,
+        "height": 768,
+        "overflow": false,
+        "footerGap": 0.4375,
+        "footerLeft": 0,
+        "footerRight": 1024,
+        "cardTitles": []
+      },
+      {
+        "file": "om-mig.html",
+        "width": 1024,
+        "height": 768,
+        "overflow": false,
+        "footerGap": -0.296875,
+        "footerLeft": 0,
+        "footerRight": 1024,
+        "cardTitles": []
+      },
+      {
+        "file": "kontakt.html",
+        "width": 1024,
+        "height": 768,
+        "overflow": false,
+        "footerGap": -0.21875,
+        "footerLeft": 0,
+        "footerRight": 1024,
+        "cardTitles": []
+      },
+      {
+        "file": "index.html",
+        "width": 1440,
+        "height": 900,
+        "overflow": false,
+        "footerGap": -0.015625,
+        "footerLeft": 0,
+        "footerRight": 1440,
+        "cardTitles": [
+          {
+            "text": "VoksenCrap\n                    ↗",
+            "lines": 0.9908588005127168
+          },
+          {
+            "text": "Tattooshop\n                    ↗",
+            "lines": 0.9856630824372761
+          },
+          {
+            "text": "Vibe-N\n                    ↗",
+            "lines": 0.9856630824372761
+          }
+        ]
+      },
+      {
+        "file": "projekter.html",
+        "width": 1440,
+        "height": 900,
+        "overflow": false,
+        "footerGap": 0.046875,
+        "footerLeft": 0,
+        "footerRight": 1440,
+        "cardTitles": [
+          {
+            "text": "VoksenCrap\n                    ↗",
+            "lines": 0.9908588005127168
+          },
+          {
+            "text": "Tattooshop\n                    ↗",
+            "lines": 0.9856630824372761
+          },
+          {
+            "text": "Vibe-N\n                    ↗",
+            "lines": 0.9856630824372761
+          }
+        ]
+      },
+      {
+        "file": "voksencrap.html",
+        "width": 1440,
+        "height": 900,
+        "overflow": false,
+        "footerGap": -0.40625,
+        "footerLeft": 0,
+        "footerRight": 1440,
+        "cardTitles": []
+      },
+      {
+        "file": "tattooshop.html",
+        "width": 1440,
+        "height": 900,
+        "overflow": false,
+        "footerGap": -0.4375,
+        "footerLeft": 0,
+        "footerRight": 1440,
+        "cardTitles": []
+      },
+      {
+        "file": "vibe-n.html",
+        "width": 1440,
+        "height": 900,
+        "overflow": false,
+        "footerGap": -0.4375,
+        "footerLeft": 0,
+        "footerRight": 1440,
+        "cardTitles": []
+      },
+      {
+        "file": "om-mig.html",
+        "width": 1440,
+        "height": 900,
+        "overflow": false,
+        "footerGap": -0.46875,
+        "footerLeft": 0,
+        "footerRight": 1440,
+        "cardTitles": []
+      },
+      {
+        "file": "kontakt.html",
+        "width": 1440,
+        "height": 900,
+        "overflow": false,
+        "footerGap": 0,
+        "footerLeft": 0,
+        "footerRight": 1440,
+        "cardTitles": []
+      },
+      {
+        "file": "index.html",
+        "width": 1920,
+        "height": 1080,
+        "overflow": false,
+        "footerGap": -0.328125,
+        "footerLeft": 0,
+        "footerRight": 1920,
+        "cardTitles": [
+          {
+            "text": "VoksenCrap\n                    ↗",
+            "lines": 1.01010101010101
+          },
+          {
+            "text": "Tattooshop\n                    ↗",
+            "lines": 0.9856630824372761
+          },
+          {
+            "text": "Vibe-N\n                    ↗",
+            "lines": 0.9856630824372761
+          }
+        ]
+      },
+      {
+        "file": "projekter.html",
+        "width": 1920,
+        "height": 1080,
+        "overflow": false,
+        "footerGap": 0.046875,
+        "footerLeft": 0,
+        "footerRight": 1920,
+        "cardTitles": [
+          {
+            "text": "VoksenCrap\n                    ↗",
+            "lines": 1.01010101010101
+          },
+          {
+            "text": "Tattooshop\n                    ↗",
+            "lines": 0.9856630824372761
+          },
+          {
+            "text": "Vibe-N\n                    ↗",
+            "lines": 0.9856630824372761
+          }
+        ]
+      },
+      {
+        "file": "voksencrap.html",
+        "width": 1920,
+        "height": 1080,
+        "overflow": false,
+        "footerGap": -0.40625,
+        "footerLeft": 0,
+        "footerRight": 1920,
+        "cardTitles": []
+      },
+      {
+        "file": "tattooshop.html",
+        "width": 1920,
+        "height": 1080,
+        "overflow": false,
+        "footerGap": -0.4375,
+        "footerLeft": 0,
+        "footerRight": 1920,
+        "cardTitles": []
+      },
+      {
+        "file": "vibe-n.html",
+        "width": 1920,
+        "height": 1080,
+        "overflow": false,
+        "footerGap": -0.4375,
+        "footerLeft": 0,
+        "footerRight": 1920,
+        "cardTitles": []
+      },
+      {
+        "file": "om-mig.html",
+        "width": 1920,
+        "height": 1080,
+        "overflow": false,
+        "footerGap": -0.46875,
+        "footerLeft": 0,
+        "footerRight": 1920,
+        "cardTitles": []
+      },
+      {
+        "file": "kontakt.html",
+        "width": 1920,
+        "height": 1080,
+        "overflow": false,
+        "footerGap": 0,
+        "footerLeft": 0,
+        "footerRight": 1920,
+        "cardTitles": []
+      },
+      {
+        "file": "index.html",
+        "width": 2560,
+        "height": 1440,
+        "overflow": false,
+        "footerGap": -0.328125,
+        "footerLeft": 0,
+        "footerRight": 2560,
+        "cardTitles": [
+          {
+            "text": "VoksenCrap\n                    ↗",
+            "lines": 1.01010101010101
+          },
+          {
+            "text": "Tattooshop\n                    ↗",
+            "lines": 0.9856630824372761
+          },
+          {
+            "text": "Vibe-N\n                    ↗",
+            "lines": 0.9856630824372761
+          }
+        ]
+      },
+      {
+        "file": "projekter.html",
+        "width": 2560,
+        "height": 1440,
+        "overflow": false,
+        "footerGap": 0,
+        "footerLeft": 0,
+        "footerRight": 2560,
+        "cardTitles": [
+          {
+            "text": "VoksenCrap\n                    ↗",
+            "lines": 1.01010101010101
+          },
+          {
+            "text": "Tattooshop\n                    ↗",
+            "lines": 0.9856630824372761
+          },
+          {
+            "text": "Vibe-N\n                    ↗",
+            "lines": 0.9856630824372761
+          }
+        ]
+      },
+      {
+        "file": "voksencrap.html",
+        "width": 2560,
+        "height": 1440,
+        "overflow": false,
+        "footerGap": -0.40625,
+        "footerLeft": 0,
+        "footerRight": 2560,
+        "cardTitles": []
+      },
+      {
+        "file": "tattooshop.html",
+        "width": 2560,
+        "height": 1440,
+        "overflow": false,
+        "footerGap": -0.4375,
+        "footerLeft": 0,
+        "footerRight": 2560,
+        "cardTitles": []
+      },
+      {
+        "file": "vibe-n.html",
+        "width": 2560,
+        "height": 1440,
+        "overflow": false,
+        "footerGap": -0.4375,
+        "footerLeft": 0,
+        "footerRight": 2560,
+        "cardTitles": []
+      },
+      {
+        "file": "om-mig.html",
+        "width": 2560,
+        "height": 1440,
+        "overflow": false,
+        "footerGap": -0.46875,
+        "footerLeft": 0,
+        "footerRight": 2560,
+        "cardTitles": []
+      },
+      {
+        "file": "kontakt.html",
+        "width": 2560,
+        "height": 1440,
+        "overflow": false,
+        "footerGap": 0,
+        "footerLeft": 0,
+        "footerRight": 2560,
+        "cardTitles": []
+      }
+    ],
+    "extra": [
+      "Alle syv sider ved 320×568, 568×320, 768×1024 og 1440×900 med 200% tekst: ingen vandret overflow; footer når bunden.",
+      "Skip-link og fokus fungerer efter ændringen af sidens layout.",
+      "Originalt kamera, knap og LCD-overgang ved 320×568: OK.",
+      "Originalt kamera, knap og LCD-overgang ved 568×320: OK."
+    ]
   }
 }

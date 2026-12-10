@@ -57,6 +57,17 @@ try {
       assert.equal(result.images, true, `Billedfejl: ${file}`);
       assert.equal(result.h1, 1);
       assert.equal(result.language, "da");
+      await page.evaluate(() =>
+        window.scrollTo(0, document.documentElement.scrollHeight),
+      );
+      const footer = await page.locator(".site-footer").boundingBox();
+      assert.ok(
+        Math.abs(footer.y + footer.height - 900) < 1,
+        `Footer når ikke bunden: ${file} ${width}`,
+      );
+      assert.equal(footer.x, 0);
+      assert.equal(footer.width, width);
+      await page.evaluate(() => window.scrollTo(0, 0));
       if (["om-mig.html", "kontakt.html"].includes(file)) {
         assert.equal(
           await page
@@ -218,9 +229,9 @@ try {
     const p = await ctx.newPage();
     p.on("pageerror", (e) => errors.push(e.message));
     if (mode === "failure")
-      await p.route("**/eos-r8-textured.glb", (r) => r.abort());
+      await p.route("**/camera_obj_web.glb", (r) => r.abort());
     if (mode === "loading")
-      await p.route("**/eos-r8-textured.glb", async (r) => {
+      await p.route("**/camera_obj_web.glb", async (r) => {
         await new Promise((resolve) => setTimeout(resolve, 1500));
         await r.abort().catch(() => {});
       });

@@ -2,9 +2,11 @@
 
 Dette er den lokale opdatering til Tobias' leverede projektkontekst. Den store historiske kontekst i Downloads er bevaret. Seneste brugerbeskeder gælder fortsat.
 
-## Seneste beslutning: EOS R8 med Blender-filens teksturer
+## Seneste beslutning: oprindeligt kamera og rettet responsivitet
 
-Tobias har nu leveret `EOSR8.blend` og bedt om versionen med teksturer. Aktiv model er `eos-r8-textured.glb`, eksporteret fra den synlige R8-model med de to originale, pakkede teksturer. Begge 8K-kilder er lavet til særskilte 2K-webudgaver. Den oprindelige Blender-fil er bevaret uændret. Orbit, zoom, Åbn portfolio, indlejret video og fravær af det tidligere Figma-flash er bevaret. Den tidligere syntetiske bump-tekstur bruges ikke.
+Tobias har bedt om at gå tilbage til det oprindelige kamera. Aktiv model er igen `camera_obj_web.glb` med oprindelig LCD-kalibrering og den diskrete overfladestruktur. EOS R8-varianterne er bevaret men er ikke aktive. Animation, Åbn portfolio, indlejret video og mail er bevaret.
+
+Tobias observerede en lys stribe under footeren. Sidewrapperen har nu mindst viewportens højde og fordeler pladsen med Flexbox, så footeren når bunden. Tabletvisningen holder film/projektkort i én kolonne indtil 1024 px, og projektoverskrifterne er rettet. Alle syv sider er kontrolleret ved ni størrelser samt fire størrelser med 200% tekst.
 
 Kontaktmailen er bekræftet som `toa004@edu.zealand.dk` og findes som klikbart mailto-link på Om mig og Kontakt. Kontaktpladsholderen er fjernet.
 

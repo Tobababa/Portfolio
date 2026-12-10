@@ -1,6 +1,14 @@
 # Testnoter — 10. december 2026
 
-## Seneste efterkontrol: teksturer fra EOSR8.blend
+## Seneste efterkontrol: footer og responsivitet
+
+Fejlen med lys baggrund under footeren blev reproduceret før rettelsen. Efter rettelsen er alle syv sider kontrolleret ved 320 × 568, 390 × 844, 568 × 320, 768 × 1024, 820 × 1180, 1024 × 768, 1440 × 900, 1920 × 1080 og 2560 × 1440: 63 kombinationer. Ingen vandret overflow. Footerens venstre/højre kant matcher sidebredden, og dens underkant når vinduets bund ved sidens slutning (tolerance under 1 px). Ingen projektkorttitler deles ved normal tekststørrelse.
+
+Alle syv sider er også kontrolleret med 200% tekst ved 320 × 568, 568 × 320, 768 × 1024 og 1440 × 900: 28 kombinationer uden vandret overflow eller manglende footerbaggrund. Skip-link og fokus fungerer. Originalkameraets knap og LCD-overgang er afprøvet ved 320 × 568 og 568 × 320 uden browserfejl; knappen er inden for skærmen.
+
+Gentag layoutkontrollen med `npm run test:responsive`, mens serveren kører. Før-/efterbilleder af Kontakt og tabletvisningens projektoversigt er gemt i docs/testbilleder. Det er Chrome-tests på lokale viewportstørrelser, ikke fysisk enhedstest eller en ny brugertest.
+
+## Tidligere efterkontrol: teksturer fra EOSR8.blend
 
 Den aktive GLB indeholder de to originale billedtyper fra Blender: farve og normal map. Begge blev kontrolleret til 2048 × 2048 pixels som indlejrede JPEG-data; ingen eksterne teksturfiler kræves. Kildens normalstyrke 0 er bevaret. Front, side og bagside blev visuelt gennemgået med synlige kilde-logoer og mærker.
 

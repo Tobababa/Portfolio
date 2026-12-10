@@ -1,5 +1,6 @@
 import * as THREE from "../assets/vendor/three.module.js";
 import { GLTFLoader } from "../assets/vendor/GLTFLoader.js";
+import { addBodyTexture } from "./camera-materials.js";
 
 const smooth = (value) => {
   const t = THREE.MathUtils.clamp(value, 0, 1);
@@ -9,7 +10,7 @@ const smooth = (value) => {
 export async function createCameraScene(container, button, onFailure, signal) {
   // Indlæs før GPU-oprettelse, så skip/timeout kan afbryde uden en skjult renderer.
   const modelURL = new URL(
-    "../assets/models/eos-r8-textured.glb",
+    "../assets/models/camera_obj_web.glb",
     import.meta.url,
   );
   const response = await fetch(modelURL, { signal });
@@ -96,6 +97,7 @@ export async function createCameraScene(container, button, onFailure, signal) {
       object.material.envMapIntensity = 0.65;
     }
   });
+  addBodyTexture(model);
   const bounds = new THREE.Box3().setFromObject(model);
   const floor = new THREE.Mesh(
     new THREE.PlaneGeometry(200, 200),
@@ -111,12 +113,11 @@ export async function createCameraScene(container, button, onFailure, signal) {
   floor.receiveShadow = true;
   scene.add(floor);
 
-  // EOS R8's skærmpanel er kontrolleret bagfra med raycasts efter centrering.
-  // X ca. -0.45–1.18, Y -0.79–0.10, Z ca. -0.90.
-  // Modellen viser den lukkede skærm; et preview lægges foran panelet.
-  const lcdCenter = new THREE.Vector3(0.36, -0.345, -0.925);
-  const lcdWidth = 1.64;
-  const lcdHeight = 0.9;
+  // Det oprindelige kameras LCD er målt på en sammenhængende flade: 195 trekanter.
+  // X: 0.03968–0.96758, Y: -0.80355–0.00067, Z: -1.43043.
+  const lcdCenter = new THREE.Vector3(0.50363, -0.40144, -1.434);
+  const lcdWidth = 0.9;
+  const lcdHeight = 0.78;
   const screen = new THREE.Mesh(
     new THREE.PlaneGeometry(lcdWidth, lcdHeight),
     new THREE.MeshBasicMaterial({ color: 0xffffff, toneMapped: false }),
@@ -154,7 +155,7 @@ export async function createCameraScene(container, button, onFailure, signal) {
 
   const look = new THREE.Vector3();
   const startLook = new THREE.Vector3(0, -0.2, 0);
-  const grip = new THREE.Vector3(-0.98, 0.55, 0.1);
+  const grip = new THREE.Vector3(-0.72, 0.57, 0.55);
   const startAngle = 0.45;
   let radius = 6;
   function resize() {
@@ -283,7 +284,7 @@ export async function createCameraScene(container, button, onFailure, signal) {
       }
     });
     previewTexture?.dispose();
-    // GLB'en har indlejrede originalteksturer, som også skal frigives.
+    // Frigiv også materialernes teksturer, herunder kamerahusets bump-map.
     const materialTextures = new Set();
     model.traverse((object) => {
       if (!object.isMesh) return;

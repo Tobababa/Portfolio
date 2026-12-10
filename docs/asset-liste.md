@@ -6,7 +6,7 @@ Alle viste projekter og filmstills kommer fra Tobias' materialer eller hans aktu
 
 | Fil i `assets/` | Kilde | Anvendelse |
 | --- | --- | --- |
-| `models/camera_obj_web.glb` | Downloads/camera_obj_web.glb, leveret af Tobias | Tidligere kamera, bevaret men ikke aktivt |
+| `models/camera_obj_web.glb` | Downloads/camera_obj_web.glb, leveret af Tobias | Aktiv originalmodel igen; uændret, ca. 1,17 MB |
 | `images/camera-front.webp` | Billedlag i Figma, kameraindgang 1:8 | Tidligere loading/fallback; arkiveret og ikke længere brugt i introen |
 | `images/camera-front-mobile.webp` | Billedlag i Figma, kameraindgang 1:279 | Tidligere mobil-fallback; bevaret og ikke længere vist |
 | `images/hero-poster.webp` | Heroens stillbillede i Figma 1:286 | Hero uden bevægelse og demoreel-poster |
@@ -59,6 +59,10 @@ De to casefilm bruger nu `youtube-nocookie.com/embed/…` på selve hjemmesiden.
 
 `models/camera_obj_web.glb` er igen aktiv. En 256 × 256 bump-tekstur genereres med canvas i `js/camera-materials.js` og anvendes på `cameraBody` via de eksisterende UV-koordinater. Den kræver ingen ekstra billeddownload og påvirker kun overfladens lys, ikke farve, form eller objektiv. EOS R8-filerne er bevaret men bruges ikke af introen.
 
-## Aktuelt: tekstureret EOS R8 fra EOSR8.blend
+## Tidligere: tekstureret EOS R8 fra EOSR8.blend
 
 `models/eos-r8-textured.glb` er den aktive model. Kilde: Tobias' `Downloads/EOSR8.blend` (24.453.756 byte), med indlejret farvetekstur og normal map i 8192 × 8192 pixels. Webudgaven er 9.446.072 byte og indeholder begge billeder i 2048 × 2048 pixels. Originalens UV-mapping og materialeværdier er bevaret. Normalbilledets styrke er 0 i kilden. Modellen bruger kildebillederne frem for en genereret overfladetekstur. Originalfilen og de tidligere kamerafiler er bevaret. Ophav/licens skal fortsat bekræftes før offentlig brug.
+
+## Seneste valg: oprindeligt kamera
+
+`models/camera_obj_web.glb` er igen aktiv med den diskrete, lokalt genererede bump-tekstur fra `js/camera-materials.js`. Begge EOS R8-webudgaver er bevaret men indlæses ikke.
