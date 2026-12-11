@@ -32,7 +32,7 @@ Kontrollér efter upload, at serveren leverer `.js` som JavaScript, `.glb` som b
 
 | Fil/mappe | Ansvar |
 | --- | --- |
-| `index.html` | Kameraoverlay, forside, hero, filmsektion og demoreel |
+| `index.html` | Automatisk kameraoverlay, hero, Min demoreel og udvalgte projekter |
 | `projekter.html` | Tre projektkort med rigtige links |
 | `voksencrap.html`, `tattooshop.html`, `vibe-n.html` | Selvstændige cases |
 | `om-mig.html`, `kontakt.html` | Profil og kontaktområde |
@@ -48,13 +48,13 @@ HTML-filerne indeholder deres eget indhold og navigation. Der kræves ikke JavaS
 
 ## Kameraet
 
-Ny session viser igen det oprindelige kamera med HTML-knappen “Åbn portfolio”. Under indlæsning vises kun den mørke baggrund, status og spring-over; det gamle Figma-kamerabillede er fjernet fra introen. Ét klik flytter synsvinklen omkring det stationære kamera, retter den mod LCD'en og bevæger den tættere på. En kort DOM-overgang udvider skærmens projicerede kanter til viewporten. Den allerede renderede HTML-forside afsløres. Hele forløbet varer ca. 3,2 sekunder plus en fade på 0,28 sekunder.
+En ny session viser det oprindelige kamera. Animationen starter automatisk, når GLB, LCD-tekstur, forsidens poster og fonte er indlæst. Ingen startknap eller fast startforsinkelse. Synsvinklen bevæger sig omkring det stationære kamera, retter sig mod LCD'en og kommer tættere på. En kort DOM-overgang udvider skærmens projicerede kanter til viewporten og afslører den allerede renderede HTML-forside. Forløbet varer ca. 3,2 sekunder plus en fade på 0,28 sekunder. Under indlæsning vises mørk baggrund, status og spring-over; det gamle Figma-kamerabillede indlæses ikke.
 
-Aktiv model er igen `assets/models/camera_obj_web.glb`, med det oprindelige kameras målte LCD-flade og grebsanker. Den fine overfladestruktur fra `js/camera-materials.js` bruges på kamerahuset. EOS R8-forsøgene er bevaret som historik og indlæses ikke. Animation, spring-over, indlejret video og kontaktmail er bevaret.
+Aktiv model er `assets/models/camera_obj_web.glb`, med det oprindelige kameras målte LCD-flade. Den fine overfladestruktur fra `js/camera-materials.js` bruges på kamerahuset. EOS R8-forsøgene er bevaret som historik og indlæses ikke. Lyssætningen er bevaret.
 
-Introen bruger tilstandene `loading`, `ready`, `animating`, `finished` og `fallback`. Spring-over og Escape virker under indlæsning og animation. WebGL-/modelfejl beholder den mørke baggrund med status og fungerende adgang til forsiden. En timeout på 12 sekunder skifter til fallback. Ved reduceret bevægelse vises indholdet direkte, og hverken modellen eller hero-videoen hentes automatisk. SessionStorage undgår gentagelse; opslag er beskyttet mod blokeret lager. Hjem-links bruger `index.html#forside` og springer også introen over. En frisk session uden dette hash starter forfra.
+Introen bruger tilstandene `loading`, `ready`, `animating`, `finished` og `fallback`. Spring-over og Escape virker under indlæsning og animation. WebGL-/modelfejl og en indlæsningstimeout på 12 sekunder fører direkte til forsiden. Ved reduceret bevægelse vises indholdet direkte, og hverken modellen eller hero-videoen hentes automatisk. SessionStorage undgår gentagelse; opslag er beskyttet mod blokeret lager. Hjem-links bruger `index.html#forside` og springer også introen over. En frisk session uden dette hash starter forfra.
 
-Mens overlayet er åbent, er indholdet `inert`, og Tab holdes mellem introens kontroller. Efter afslutning frigives indholdet og fokus flyttes til `main`. Rendereren kører ikke kontinuerligt, mens kameraet står stille. Animation og GPU-ressourcer stoppes efter afslutning.
+Mens overlayet er åbent, er indholdet `inert`, og Tab holdes på spring-over-linket. Efter afslutning frigives indholdet og fokus flyttes til `main`. Animation og GPU-ressourcer stoppes efter afslutning.
 
 `assets/images/lcd-desktop.webp` og `lcd-mobile.webp` er komprimerede screenshots af den kodede forside med stillbilledet. De er kun preview på kameraets skærm; den synlige hjemmeside er altid rigtig HTML. Opdatér previews, hvis hero eller navigation ændres. De er optaget ved 1440 × 900 og 390 × 844; ved andre proportioner bruges cover-beskæring i den korte overgang.
 

@@ -57,6 +57,11 @@ try {
       assert.equal(result.images, true, `Billedfejl: ${file}`);
       assert.equal(result.h1, 1);
       assert.equal(result.language, "da");
+      for (const navigation of [".site-nav", ".site-footer nav"])
+        assert.deepEqual(
+          await page.locator(navigation + " a").allTextContents(),
+          ["Projekter", "Kontakt", "Om mig"],
+        );
       await page.evaluate(() =>
         window.scrollTo(0, document.documentElement.scrollHeight),
       );
@@ -99,7 +104,7 @@ try {
     });
   }
   await page.goto(base + "/");
-  assert.equal(await page.locator("iframe.video-embed").count(), 1);
+  assert.equal(await page.locator("iframe.video-embed").count(), 0);
   assert.equal(
     await page.locator('a[href*="youtube"], a[href*="youtu.be"]').count(),
     0,
@@ -133,6 +138,19 @@ try {
   assert.ok((await video.evaluate((v) => v.currentTime)) >= 19.9);
   report.media.playPauseSeek = true;
   assert.ok(report.media.duration > 44 && report.media.duration < 46);
+  await page.goto(base + "/voksencrap.html");
+  assert.equal(await page.locator("iframe.video-embed").count(), 2);
+  await page.goto(base + "/om-mig.html");
+  assert.equal(await page.locator(".about-projects").count(), 1);
+  assert.ok(
+    await page
+      .locator(".about-projects")
+      .evaluate(
+        (el) =>
+          el.previousElementSibling.tagName === "P" &&
+          el.nextElementSibling.tagName === "P",
+      ),
+  );
   await page.goto(base + "/");
   await page.keyboard.press("Tab");
   assert.equal(
@@ -149,17 +167,30 @@ try {
     true,
   );
   await context.close();
-  // Normal intro, tastatur, dobbeltklik, resize, tilbage-navigation og reload.
+  // Automatisk intro: indlæsningsbarriere, fokus, resize og navigation.
   for (const width of [390, 1440]) {
     const ctx = await browser.newContext({ viewport: { width, height: 844 } });
     const p = await ctx.newPage();
     watch(p);
+    let releaseModel;
+    let releasePreview;
+    const previewGate = new Promise((resolve) => {
+      releasePreview = resolve;
+    });
+    await p.route("**/lcd-*.webp", async (route) => {
+      await previewGate;
+      await route.continue().catch(() => {});
+    });
+    const modelGate = new Promise((resolve) => {
+      releaseModel = resolve;
+    });
+    await p.route("**/camera_obj_web.glb", async (route) => {
+      await modelGate;
+      await route.continue().catch(() => {});
+    });
     await p.goto(base + "/");
-    await p.locator('.camera-intro[data-state="ready"]').waitFor();
-    assert.equal(
-      (await p.locator(".record-button").innerText()).trim(),
-      "Åbn portfolio",
-    );
+    await p.locator('.camera-intro[data-state="loading"]').waitFor();
+    assert.equal(await p.locator(".record-button").count(), 0);
     assert.equal(
       await p.locator(".camera-intro img, .camera-fallback").count(),
       0,
@@ -171,7 +202,7 @@ try {
     );
     assert.equal(
       await p.evaluate(() => document.activeElement.className),
-      "record-button",
+      "intro-skip",
     );
     await p.keyboard.press("Tab");
     assert.equal(
@@ -181,11 +212,18 @@ try {
     await p.keyboard.press("Tab");
     assert.equal(
       await p.evaluate(() => document.activeElement.className),
-      "record-button",
+      "intro-skip",
     );
+    releaseModel();
+    await p.locator(".camera-stage canvas").waitFor({ state: "attached" });
+    assert.equal(
+      await p.locator(".camera-intro").getAttribute("data-state"),
+      "loading",
+    );
+    releasePreview();
+    await p.locator('.camera-intro[data-state="animating"]').waitFor();
+    assert.equal(await p.locator(".camera-stage canvas").count(), 1);
     await p.screenshot({ path: `tmp/screenshots/intro-${width}.png` });
-    await p.keyboard.press("Enter");
-    await p.locator(".record-button").dispatchEvent("click");
     await p.waitForTimeout(1000);
     await p.setViewportSize({
       width: width === 390 ? 844 : 1024,
@@ -202,13 +240,22 @@ try {
     assert.equal(await p.locator(".camera-intro").isVisible(), false);
     await p.reload();
     assert.equal(await p.locator(".camera-intro").isVisible(), false);
+    await p.goto(base + "/index.html");
+    assert.equal(await p.locator(".camera-intro").isVisible(), false);
     report.intro.push(
-      `Orbit/LCD, tastatur, dobbeltklik, resize, hjem-link og reload: ${width}px OK`,
+      `Automatisk orbit/LCD efter modelklar, tastatur, resize, hjem-link og reload: ${width}px OK`,
     );
     await ctx.close();
   }
   // Modelfejl og spring-over under indlæsning.
-  for (const mode of ["failure", "loading", "webgl", "storage"]) {
+  for (const mode of [
+    "failure",
+    "loading",
+    "timeout",
+    "webgl",
+    "storage",
+    "contextloss",
+  ]) {
     const ctx = await browser.newContext();
     if (mode === "webgl")
       await ctx.addInitScript(() => {
@@ -230,15 +277,20 @@ try {
     p.on("pageerror", (e) => errors.push(e.message));
     if (mode === "failure")
       await p.route("**/camera_obj_web.glb", (r) => r.abort());
-    if (mode === "loading")
+    if (mode === "loading" || mode === "timeout")
       await p.route("**/camera_obj_web.glb", async (r) => {
-        await new Promise((resolve) => setTimeout(resolve, 1500));
+        await new Promise((resolve) =>
+          setTimeout(resolve, mode === "timeout" ? 13000 : 1500),
+        );
         await r.abort().catch(() => {});
       });
     await p.goto(base + "/");
-    if (["failure", "webgl"].includes(mode))
-      await p.locator('.camera-intro[data-state="fallback"]').waitFor();
-    await p.locator(".intro-skip").click();
+    if (mode === "contextloss") {
+      await p.locator('.camera-intro[data-state="animating"]').waitFor();
+      await p.locator("canvas").dispatchEvent("webglcontextlost");
+    }
+    if (!["failure", "webgl", "timeout", "contextloss"].includes(mode))
+      await p.locator(".intro-skip").click();
     await p.locator(".camera-intro").waitFor({ state: "hidden" });
     assert.equal(
       await p.locator("#site-content").evaluate((el) => el.inert),

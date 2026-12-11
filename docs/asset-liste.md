@@ -2,7 +2,32 @@
 
 Alle viste projekter og filmstills kommer fra Tobias' materialer eller hans aktuelle Figma-fil. Moodboardets inspirationsbilleder bruges ikke som egne produktioner. Figma-frames er ikke brugt som færdige websider.
 
-## Webmedier
+## Opdateret Figma — 11. december 2026
+
+Nye filer med `-2026` er særskilte WebP-udgaver af de nyeste billedlag. Originale, tidligere webfiler er bevaret. Der er ikke genereret nye projektmotiver eller opskaleret små skærmbilleder til kunstige detaljer. Figma-filen er `diGAwps9E3XkzzpGK0MHKf`.
+
+| Fil i `assets/images/` | Figma-kilde | Anvendelse og mål |
+| --- | --- | --- |
+| `hero-poster-2026.webp` | 1:15, Hero / Stillbillede, 68effe0abb1c15e7 | Hero og reel-poster, 1440 × 808 |
+| `voksencrap-reklame-2026.webp` | 1:104, Projektintro / Billede, 44c510ba22e7d0a1 | Banner og kort, 1020 × 572 |
+| `voksencrap-guide-2026.webp` | 1:104, 30b1c4271a7a1522 | Guide-still, 1020 × 572 |
+| `voksencrap-forside-2026.webp` | 1:104, 654cfed17979995f | Dukkehus, 390 × 844 |
+| `voksencrap-koekken-2026.webp` | 1:104, d8fafb96f70141f3 | Køkken, 390 × 844 |
+| `voksencrap-guidevisning-2026.webp` | 1:104, 15127a7c0dd25cfa | Søgning efter guides, 426 × 920 |
+| `tattoo-home-2026.webp` | 1:149, 4a3cd8bf85003302 | Skarpere desktopforside, 2880 × 2048 |
+| `tattoo-process-2026.webp` | 1:149, bf6c67cc7d27e402 | Bookingproces, 900 × 250 |
+| `tattoo-booking-2026.webp` | 1:149, 0a860994e55e333b | Formular, 491 × 720 |
+| `tattoo-confirmation-2026.webp` | 1:149, 932a1795f44614ac | Bekræftelse, 670 × 241 |
+| `vibe-home-2026.webp` | 1:188, 43bba5655d786cad | Appforside, 390 × 966 |
+| `vibe-festuge-2026.webp` | 1:188, 7d2deb3c7d044ee5 | Festuge, 364 × 1800 |
+| `vibe-gas-2026.webp` | 1:188, 45682d46d42a5d8c | GAS, 380 × 1800 |
+| `vibe-kultur-2026.webp` | 1:188, 067bc79252f2694a | Kulturfabrikken, 359 × 1800 |
+
+Browser- og telefonrammer, baggrundsflader og beskæringer følger de faktiske mockup-lag i Figma, bl.a. 57:76, 57:132, 57:134, 57:152, 57:159, 57:173, 57:175 og gallerierne 1:163–1:169/1:203–1:212. De er bygget som dekorativ CSS omkring de originale skærmbilleder, fordi nogle MCP-eksporter var tomme eller havde en lys baggrund. Alle aktive billedstier er lokale. LCD-desktop/-mobil er opdaterede screenshots af den kodede forside; resten af hjemmesiden er fortsat HTML.
+
+Reklamefilmen bruges nu kun på VoksenCrap-siden; forsiden viser den lokale demoreel. Hero-loop, demoreel og originalmodel er uændrede.
+
+## Tidligere webmedier og bevarede kilder
 
 | Fil i `assets/` | Kilde | Anvendelse |
 | --- | --- | --- |

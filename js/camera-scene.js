@@ -7,7 +7,7 @@ const smooth = (value) => {
   return t * t * (3 - 2 * t);
 };
 
-export async function createCameraScene(container, button, onFailure, signal) {
+export async function createCameraScene(container, onFailure, signal) {
   // Indlæs før GPU-oprettelse, så skip/timeout kan afbryde uden en skjult renderer.
   const modelURL = new URL(
     "../assets/models/camera_obj_web.glb",
@@ -155,7 +155,6 @@ export async function createCameraScene(container, button, onFailure, signal) {
 
   const look = new THREE.Vector3();
   const startLook = new THREE.Vector3(0, -0.2, 0);
-  const grip = new THREE.Vector3(-0.72, 0.57, 0.55);
   const startAngle = 0.45;
   let radius = 6;
   function resize() {
@@ -189,19 +188,10 @@ export async function createCameraScene(container, button, onFailure, signal) {
     look.copy(startLook).lerp(lcdCenter, smooth((progress - 0.7) / 0.3) * 0.45);
     camera.lookAt(look);
   }
-  function positionButton() {
-    const point = grip.clone().project(camera);
-    const width = container.clientWidth,
-      height = container.clientHeight;
-    const half = button.offsetWidth / 2 + 16;
-    button.style.left = `${THREE.MathUtils.clamp(((point.x + 1) * width) / 2, half, width - half)}px`;
-    button.style.top = `${THREE.MathUtils.clamp(((-point.y + 1) * height) / 2, 110, height - 140)}px`;
-  }
   function render() {
     if (disposed) return;
     camera.updateMatrixWorld();
     renderer.render(scene, camera);
-    if (!animationStart) positionButton();
   }
   function projectedScreen() {
     const points = [

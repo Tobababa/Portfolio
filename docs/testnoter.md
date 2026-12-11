@@ -1,4 +1,22 @@
-# Testnoter — 10. december 2026
+# Testnoter — opdateret 11. december 2026
+
+## 11. december: Figma-opdatering og automatisk kamera
+
+`npm run check` består for alle syv sider: HTML-validering, CSS-/JS-syntaks og lokale filreferencer. Chrome-browsertesten består 35 side-/breddekombinationer ved 320, 390, 768, 1024 og 1440 px. Billeder indlæses, hver side har ét h1, navigationen har den nye rækkefølge i header/footer, og mailto findes på Om mig og Kontakt. Ingen lokale HTTP-fejl eller JavaScript-exceptions i de afprøvede flows.
+
+Demoreel: eksisterende MP4, 1920 × 1080, 44,842 sekunder. Ingen autoplay. Afspilning, pause og søgning til 20 sekunder består. Forsiden har én native reel og ingen YouTube-iframe. VoksenCrap har fortsat de to indlejrede casefilm.
+
+Automatisk intro er afprøvet ved 390 og 1440 px. Modeldownload og LCD-billede blev holdt tilbage hver for sig: tilstanden forbliver loading, indtil begge er frigivet. Derefter starter orbit/LCD-overgangen uden klik. Én canvas, ingen startknap, korrekt inert/fokus, Tab på spring-over, resize under bevægelsen og fungerende indhold efter afslutning. Hjem-link, reload og et nyt besøg på index uden hash i samme session gentager ikke introen.
+
+Afbrudt modeldownload, spring-over under indlæsning, faktisk 12-sekunders timeout, utilgængelig WebGL, tab af WebGL-kontekst under animation, blokeret sessionStorage og ingen JavaScript er afprøvet. Alle giver adgang til indhold og navigation. Reduceret bevægelse springer introen over og holder heroen stille.
+
+Seneste axe-kørsel: ingen rapporterede fejl i portfolioens egne elementer. Tre fejltyper findes inde i de eksterne YouTube-afspillere på VoksenCrap: aria-allowed-attr, aria-prohibited-attr og button-name. De varierer med YouTubes afspillerversion. Der påstås ikke fuld WCAG-overholdelse.
+
+Desktop-/mobilscreenshots er sammenlignet med Figma for hero, reel, projektkort, cases og Om mig. Silhuetproportioner og kontaktmail er bevaret. Genererede screenshots og rapporter ligger i tmp; udvalgte beviser gemmes i docs/testbilleder. Det er lokale Chrome-tests, ikke fysisk enhedstest eller målgruppebrugertest. Webhotellet er ikke testet.
+
+Den særskilte responsive kontrol er gentaget efter de sidste layoutrettelser: 63 kombinationer ved ni viewportstørrelser, 320 × 568 til 2560 × 1440, inklusive liggende mobil. Ingen vandret overflow eller delte korttitler ved normal tekst. Footeren har fuld bredde og når vinduets bund ved sidens slutning.
+
+Alle syv sider er desuden kontrolleret igen ved 320 px med 200% tekst: ingen vandret overflow. Produktionsfilerne er kopieret til dist med den eksisterende pakkekommando.
 
 ## Seneste efterkontrol: footer og responsivitet
 

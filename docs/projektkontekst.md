@@ -1,8 +1,18 @@
-# Aktuel projektstatus — 10. december 2026
+# Aktuel projektstatus — 11. december 2026
 
 Dette er den lokale opdatering til Tobias' leverede projektkontekst. Den store historiske kontekst i Downloads er bevaret. Seneste brugerbeskeder gælder fortsat.
 
-## Seneste beslutning: oprindeligt kamera og rettet responsivitet
+## Seneste: opdateret Figma og automatisk kameraintro
+
+Alle syv sider er videreudviklet efter den nyeste filmiske Figma-version, læst på desktop og mobil samt style tile. Forsiden hedder nu Tobias Alstrup med den nye introduktion. “VoksenCrap på film” og den tidligere ekstra reel er samlet i én sektion: “Min demoreel”, med den eksisterende lokale MP4, native kontroller, Figma-beskrivelse og projektlink. VoksenCrap-kortet og begge indlejrede casefilm er bevaret. Navigationen er Projekter, Kontakt, Om mig i header og footer på alle sider.
+
+Om mig har den nye tekst, “Det tilbyder jeg”, projektknappen under første afsnit og en silhuet, der når baggrundens bund uden at blive strakt eller få hovedet klippet af. Mailen er bevaret; Figma har stadig en forældet pladsholder. Skarpere projektbilleder og Figma-mockups er hentet lokalt, og de beskårne browser-/telefonrammer er bygget i CSS.
+
+Introknappen er fjernet efter Tobias' seneste ønske. Det oprindelige kamera og lyset er bevaret. Animationen starter én gang fra indlæsningsfunktionen, når model, LCD-tekstur, poster og fonte er klar. Fejl og timeout åbner forsiden automatisk. Skip, reduceret bevægelse, session og fokusstyring virker fortsat. LCD-previews er opdateret til den nye forside.
+
+Se de seneste tekniske kontroller i testnoterne. Ingen ny målgruppebrugertest, publicering eller push er udført.
+
+## Tidligere: oprindeligt kamera og rettet responsivitet
 
 Tobias har bedt om at gå tilbage til det oprindelige kamera. Aktiv model er igen `camera_obj_web.glb` med oprindelig LCD-kalibrering og den diskrete overfladestruktur. EOS R8-varianterne er bevaret men er ikke aktive. Animation, Åbn portfolio, indlejret video og mail er bevaret.
 
@@ -13,7 +23,7 @@ Kontaktmailen er bekræftet som `toa004@edu.zealand.dk` og findes som klikbart m
 ## Lavet
 
 - Syv statiske indholdssider i HTML, ekstern CSS og almindelig JavaScript: Forside, Projekter, VoksenCrap, Tattooshop, Vibe-N, Om mig og Kontakt.
-- Kameraoverlay med den leverede GLB, HTML-kontroller, front → orbit → rigtig LCD-flade → HTML-forside. Ét nødvendigt klik, skip, fokusstyring, reduceret bevægelse, session og fallback.
+- Automatisk kameraoverlay med den leverede GLB, front → orbit → rigtig LCD-flade → HTML-forside. Skip, fokusstyring, reduceret bevægelse, session og direkte fallback.
 - Filmisk design og nye tekster hentet fra alle 16 aktive Figma-frames samt style tile og koncept. Egne billeder og midlertidig silhuet er bevaret.
 - Hero-loop og afspilbar lokal demoreel som særskilte komprimerede webfiler. Reklame og opvaskerfilm bruger Tobias' YouTube-links. Ingen fraklip i casegalleriet.
 - Lokal server, kontrolscripts, browsertests og en kopikommando til produktionsfiler.

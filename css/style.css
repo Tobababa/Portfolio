@@ -299,8 +299,8 @@ p + p {
   z-index: -1;
 }
 .hero-content {
-  padding-top: 15.1rem;
-  padding-bottom: 1.75rem;
+  padding-top: 17.8rem;
+  padding-bottom: 3.2rem;
 }
 .hero h1 {
   font-size: clamp(2rem, 10.25vw, 2.5rem);
@@ -355,16 +355,6 @@ p + p {
   aspect-ratio: 16 / 9;
   border: 0;
   background: var(--ink);
-}
-.demoreel {
-  margin-top: 3rem;
-  padding-top: 2rem;
-  border-top: 1px solid var(--line);
-}
-.demoreel p {
-  color: var(--body);
-  margin-block: 1rem 1.5rem;
-  max-width: 48rem;
 }
 .project-grid {
   display: grid;
@@ -427,12 +417,7 @@ p + p {
 .project-card.vibe {
   background: #492e30;
 }
-.project-card.vibe img {
-  inset: 0 14% 0 auto;
-  width: 32%;
-  object-fit: cover;
-  object-position: top;
-}
+
 .project-summary {
   font-size: 0.95rem;
   color: var(--body);
@@ -513,25 +498,7 @@ p + p {
 .actions .text-link {
   color: var(--light);
 }
-.vibe-hero-images {
-  position: absolute;
-  inset: 1rem 1rem auto auto;
-  width: 45%;
-  height: 65%;
-  z-index: -2;
-  display: flex;
-  align-items: center;
-}
-.vibe-hero-images img {
-  height: 100%;
-  width: 70%;
-  object-fit: contain;
-}
-.vibe-hero-images img + img {
-  height: 80%;
-  width: 43%;
-  margin-left: -10%;
-}
+
 .case-copy {
   display: grid;
   gap: 2rem;
@@ -572,13 +539,14 @@ p + p {
 }
 .gallery-grid {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: minmax(0, 1fr);
   gap: 1.5rem 1rem;
 }
 .gallery-grid img {
   width: 100%;
-  height: 310px;
-  object-fit: contain;
+  height: 350px;
+  object-fit: cover;
+  object-position: top;
   background: #e8dad0;
 }
 .gallery-grid figcaption {
@@ -597,6 +565,8 @@ p + p {
 .gallery-grid .wide img {
   height: auto;
   max-height: 650px;
+  object-fit: contain;
+  object-position: center;
 }
 .learning {
   padding: 1.75rem;
@@ -634,7 +604,7 @@ p + p {
   display: grid;
   gap: 2rem;
 }
-.about-layout > div {
+.about-layout > div:not(.portrait) {
   display: contents;
 }
 .about-layout h1 {
@@ -644,21 +614,237 @@ p + p {
   order: -1;
 }
 .about-layout h1 {
-  margin-bottom: 2rem;
+  margin-bottom: 0;
+  font-size: clamp(3.1875rem, 6.35vw, 5.6875rem);
 }
 .about-layout h2 {
-  font-size: clamp(1.75rem, 3.75vw, 3.375rem);
-  margin-bottom: 1.5rem;
+  font-size: clamp(2rem, 3.75vw, 3.375rem);
 }
 .about-layout p {
   color: var(--body);
   max-width: 53ch;
 }
 .portrait {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  overflow: hidden;
   width: 100%;
   background: #dfcbb9;
-  aspect-ratio: 1/1;
-  object-fit: cover;
+  aspect-ratio: 1.25;
+}
+.portrait img {
+  position: absolute;
+  left: 50%;
+  bottom: -1.75%;
+  width: auto;
+  height: 100%;
+  /* Kilden har syv gennemsigtige pixels forneden. Flyt kun billedet, uden stræk. */
+  transform: translateX(-50%);
+}
+.about-projects {
+  justify-self: start;
+}
+.card-mockups {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  z-index: -2;
+}
+.tattoo-card {
+  background: #bda79c;
+}
+
+.vibe-card {
+  background: #c8a68e;
+}
+
+.case-mockups {
+  position: absolute;
+  width: 90%;
+  height: 280px;
+  right: 0;
+  top: 1rem;
+  z-index: -2;
+}
+
+.device {
+  position: absolute;
+  overflow: hidden;
+  background: #222227;
+  border: 6px solid #222227;
+  box-shadow: 0 14px 24px #00000042;
+}
+.device.browser-device {
+  border-radius: 0.85rem;
+  border-top: 1.5rem solid #35363a;
+}
+.device.phone-device {
+  border-radius: 1.5rem;
+}
+.device img,
+.project-card .device img {
+  position: static;
+  width: 100%;
+  height: auto;
+  max-width: 100%;
+  object-fit: initial;
+}
+.case-mockups .device {
+  top: 0;
+  left: 4%;
+  width: 83%;
+  height: 96%;
+}
+.case-mockups .device + .device {
+  top: 12%;
+  left: auto;
+  right: 3%;
+  width: 29%;
+  height: 77%;
+}
+.case-mockups.vibe-mockups .device {
+  width: 56%;
+  left: 12%;
+  height: 96%;
+}
+.case-mockups.vibe-mockups .device + .device {
+  width: 42%;
+  left: auto;
+  right: 3%;
+  height: 83%;
+}
+.card-mockups .device {
+  top: 6%;
+  left: 6%;
+  width: 88%;
+  height: 110%;
+}
+.vibe-card .device {
+  top: -4%;
+  left: 21%;
+  width: 40%;
+  height: 146%;
+}
+.vibe-card .device + .device {
+  top: 13%;
+  left: auto;
+  right: 5%;
+  width: 31%;
+  height: 150%;
+}
+@media (max-width: 47.99rem) {
+  .case-mockups {
+    top: 4rem;
+    height: 250px;
+  }
+  .about-layout {
+    row-gap: 1.5rem;
+  }
+  .about-layout h2 {
+    margin-bottom: 0;
+  }
+  .about-layout p + p {
+    margin-top: 0;
+  }
+  .about-layout .portrait {
+    margin-block: 0 0.8rem;
+  }
+  .hero p {
+    margin-bottom: 0.8rem;
+  }
+  .hero-content {
+    padding-bottom: 3.2rem;
+  }
+}
+
+.case-hero:has(.case-mockups) .eyebrow {
+  margin-top: 17rem;
+}
+/* Mockup-rammerne følger Figma; indholdet er de originale projektskærmbilleder. */
+.gallery-mockup {
+  overflow: hidden;
+  position: relative;
+  aspect-ratio: 644 / 390;
+  background: #e3c7a6;
+  border-radius: 6px;
+}
+.gallery-mockup::before {
+  content: "";
+  position: absolute;
+  background: #222227;
+  box-shadow: 0 14px 24px #00000042;
+  border-radius: 1.4rem;
+  width: 44%;
+  height: 128%;
+  left: 28%;
+  top: 9%;
+}
+
+.browser-mockup {
+  aspect-ratio: 644 / 352;
+  background: #cdb7a4;
+}
+.browser-mockup::before {
+  width: 85%;
+  height: 79%;
+  left: 7.5%;
+  top: 7%;
+  border-radius: 0.7rem;
+  background: linear-gradient(#35363a 0 1.4rem, #171717 1.4rem);
+  border: 6px solid #232327;
+}
+
+.gallery-mockup .mockup-screen {
+  position: absolute;
+  overflow: hidden;
+}
+.gallery-grid .mockup-screen img {
+  position: static;
+  width: 100%;
+  height: auto;
+  max-height: none;
+  border-radius: 0;
+}
+.phone-mockup .mockup-screen {
+  width: 41%;
+  height: 125%;
+  left: 29.5%;
+  top: 11.3%;
+  border-radius: 1rem;
+}
+.browser-mockup .mockup-screen {
+  top: calc(7% + 1.4rem + 6px);
+  left: calc(7.5% + 6px);
+  width: calc(85% - 12px);
+  height: calc(79% - 1.4rem - 12px);
+}
+.gallery-grid.tattoo figure:first-child .browser-mockup::before {
+  height: 54%;
+  top: 23%;
+}
+.gallery-grid.tattoo figure:first-child .mockup-screen {
+  top: calc(23% + 1.4rem + 6px);
+  height: calc(54% - 1.4rem - 12px);
+}
+.gallery-grid figure:nth-child(2) .gallery-mockup {
+  background: #d8b59b;
+}
+.gallery-grid figure:nth-child(3) .gallery-mockup {
+  background: #d6baa8;
+}
+.gallery-grid figure:nth-child(4) .gallery-mockup {
+  background: #e6d2bf;
+}
+.learning {
+  background: var(--night);
+  color: var(--light);
+  /* Udvid kun farvefladen; tekst følger fortsat sidens fælles container. */
+  box-shadow: 0 0 0 100vmax var(--night);
+  clip-path: inset(0 -100vmax);
+}
+.learning p {
+  color: var(--light);
 }
 .contribution p {
   margin-top: 1.5rem;
@@ -741,7 +927,8 @@ p + p {
     );
   }
   .hero-content {
-    padding-block: clamp(5rem, 10.2vw, 9.2rem) 6.5rem;
+    min-height: 635px;
+    padding-block: clamp(7rem, 14.1vw, 12.7rem) 5rem;
   }
   .hero h1 {
     font-size: clamp(3.6rem, 5.84vw, 5.25rem);
@@ -754,7 +941,7 @@ p + p {
   }
   .hero p {
     font-size: 1.3125rem;
-    margin-block: 2rem;
+    margin-block: 1.75rem 1.2rem;
     line-height: 1.43;
   }
   .motion-toggle {
@@ -825,11 +1012,7 @@ p + p {
   .case-lead {
     font-size: 1.375rem;
   }
-  .vibe-hero-images {
-    inset: 2.5rem 3% 2.5rem auto;
-    height: auto;
-    width: 32%;
-  }
+
   .case-copy {
     grid-template-columns: 1fr 1fr;
     gap: 5%;
@@ -839,13 +1022,11 @@ p + p {
     gap: 2rem;
   }
   .gallery-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 1.5rem;
   }
   .gallery-grid img {
     height: 422px;
-  }
-  .gallery-grid.tattoo img {
-    height: 400px;
   }
   .gallery-grid .wide {
     grid-column: span 2;
@@ -862,14 +1043,35 @@ p + p {
     gap: 8%;
     align-items: start;
   }
-  .about-layout > div {
+  .about-layout > div:not(.portrait) {
     display: block;
+  }
+  .about-layout h1 {
+    margin-bottom: 2rem;
+  }
+  .about-layout h2 {
+    margin-bottom: 1.5rem;
   }
   .about-layout > .portrait {
     order: 0;
   }
   .portrait {
     margin-top: 0.5rem;
+    aspect-ratio: 1;
+  }
+  .about-projects {
+    margin-block: 1.5rem;
+  }
+  .case-mockups {
+    width: 49%;
+    height: 90%;
+    top: 1rem;
+  }
+  .case-hero:has(.case-mockups) .eyebrow {
+    margin-top: 4rem;
+  }
+  .case-copy h2 {
+    font-size: clamp(1.6rem, 2.4vw, 2.15rem);
   }
   .footer-layout {
     flex-direction: row;
@@ -886,6 +1088,12 @@ p + p {
 }
 /* Billeder og video får først sidekolonner, når der er plads til læsbar tekst. */
 @media (min-width: 64rem) {
+  .learning {
+    display: grid;
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+    gap: 3rem;
+    padding-inline: 0;
+  }
   .film-layout {
     grid-template-columns: minmax(0, 2.2fr) minmax(0, 1fr);
     gap: clamp(2rem, 4.2vw, 3.75rem);
@@ -904,11 +1112,14 @@ p + p {
   .projects-list .project-entry:first-child .project-card {
     min-height: 37rem;
   }
-  .gallery-grid {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-  }
   .gallery-grid.tattoo {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .gallery-grid.tattoo figure:last-child {
+    grid-column: 1 / -1;
+  }
+  .gallery-grid.tattoo figure:last-child .gallery-mockup {
+    aspect-ratio: 1312 / 330;
   }
   .case-videos {
     grid-template-columns: repeat(2, minmax(0, 1fr));

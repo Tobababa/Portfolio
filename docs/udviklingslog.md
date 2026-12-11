@@ -1,4 +1,18 @@
-# Udviklingslog — 10. december 2026
+# Udviklingslog — opdateret 11. december 2026
+
+## 11. december: seneste Figma og automatisk intro
+
+Tobias bad om at videreudvikle den eksisterende kode efter de nye danske formuleringer og mockups i Figma. Codex læste de syv indholdssider på både desktop og mobil, style tile og prototypelinks. Eksisterende HTML, fælles styles og Three.js-scene er bevaret som udgangspunkt.
+
+Før: “Videoproduktion og webdesign”, VoksenCrap-filmsektion og en ekstra reel. Efter: “Tobias Alstrup”, den præcise nye introduktion og én “Min demoreel”-sektion med lokal 44,842 sekunders MP4, native kontroller og Figma-tekst. Casefilmene er fortsat på VoksenCrap. Navigationen er omlagt i alle 14 menuer.
+
+Alle caseafsnit, projektbeskrivelser, Om mig og Kontakt er opdateret. Bekræftet mail og ærlige oplysninger om uafklarede roller er bevaret, selvom de ikke står sådan i Figma. Silhuettens fil har syv gennemsigtige pixels forneden; en lille placering i en beskåret baggrund fjerner mellemrummet uden at ændre proportioner. Visuel kontrol fandt et beskåret hoved i den første mobiludgave; billedets højde følger nu fladen, så hele personen er synlig.
+
+Skarpere Figma-fills er gemt i nye WebP-filer. Flere mockup-eksporter fra MCP var tomme, og andre gav en lys rektangulær baggrund omkring enhederne. Problemerne blev meldt via Figma MCP. I stedet bruges de originale projektbilleder med CSS-rammer og beskæring efter Figma. Ingen hele webskærme er brugt som erstatning for HTML. Billedkilder og node-id'er står i asset-listen.
+
+Før startede kameraet ved klik. Nu startes animationen fra det eksisterende async-indlæsningsforløb, efter at model, LCD-billede, poster og fonte er klar. requestAnimationFrame lader frontvisningen tegnes før bevægelsen. Tilstandskontrollen blokerer gentagelser. Optag-/Åbn-knap og tilhørende projektion/styling er fjernet; originalmodel, lys og LCD-mål er bevaret. Fejl/timeout frigiver siden direkte. Opdaterede LCD-previews viser den nye HTML-forside.
+
+Der er udført tekniske tests og visuel sammenligning; det er ikke feedback fra en målgruppebrugertest. Se testnoter for konkrete resultater og begrænsninger. Brugeren har valgt indhold og retning; Codex har implementeret og kontrolleret ændringerne.
 
 ## Seneste rettelse: gammelt kamera og footer/responsivitet
 

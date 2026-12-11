@@ -1,7 +1,6 @@
 // Introens tilstand og adgang til indhold holdes adskilt fra selve 3D-scenen.
 const intro = document.querySelector(".camera-intro");
 const site = document.querySelector("#site-content");
-const recordButton = intro?.querySelector(".record-button");
 const skipLink = intro?.querySelector(".intro-skip");
 const status = intro?.querySelector(".intro-status");
 const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -50,12 +49,8 @@ function finish() {
 function fallback() {
   if (state === "finished" || state === "animating") return;
   setState("fallback");
-  loadController?.abort();
-  scene?.dispose();
-  status.textContent =
-    "Portfolioen er klar. Vælg Åbn portfolio for at fortsætte.";
-  recordButton.style.removeProperty("left");
-  recordButton.style.removeProperty("top");
+  // En fejl skal give direkte adgang, uden at kræve endnu en handling.
+  finish();
 }
 async function start() {
   if (state === "animating" || state === "finished") return;
@@ -64,7 +59,6 @@ async function start() {
     return;
   }
   setState("animating");
-  recordButton.disabled = true;
   status.textContent = "";
   try {
     await scene.play();
@@ -83,8 +77,7 @@ async function initialize() {
   site.inert = true;
   document.documentElement.classList.add("intro-active");
   document.dispatchEvent(new Event("portfolio:intro-started"));
-  recordButton.focus({ preventScroll: true });
-  recordButton.addEventListener("click", start);
+  skipLink.focus({ preventScroll: true });
   skipLink.addEventListener("click", (event) => {
     event.preventDefault();
     finish();
@@ -92,14 +85,8 @@ async function initialize() {
   intro.addEventListener("keydown", (event) => {
     if (event.key === "Escape") finish();
     if (event.key !== "Tab") return;
-    const first = recordButton.disabled ? skipLink : recordButton;
-    if (event.shiftKey && document.activeElement === first) {
-      event.preventDefault();
-      skipLink.focus();
-    } else if (!event.shiftKey && document.activeElement === skipLink) {
-      event.preventDefault();
-      first.focus();
-    }
+    event.preventDefault();
+    skipLink.focus();
   });
   reducedMotion.addEventListener("change", () => {
     if (reducedMotion.matches) finish();
@@ -111,7 +98,6 @@ async function initialize() {
     if (state !== "loading") return;
     scene = await createCameraScene(
       intro.querySelector(".camera-stage"),
-      recordButton,
       () => (state === "animating" ? finish() : fallback()),
       loadController.signal,
     );
@@ -119,9 +105,22 @@ async function initialize() {
       scene.dispose();
       return;
     }
+    // LCD og den rigtige forside skal være klar før overgangen starter.
+    await Promise.all([
+      document.fonts.ready,
+      document
+        .querySelector(".hero-media img")
+        ?.decode()
+        .catch(() => {}),
+    ]);
+    if (state !== "loading") return;
     clearTimeout(loadTimer);
     setState("ready");
     status.textContent = "";
+    // Lad browseren tegne frontvisningen; ingen vilkårlig startforsinkelse.
+    requestAnimationFrame(() => {
+      if (state === "ready") start();
+    });
   } catch {
     fallback();
   }

@@ -4,7 +4,7 @@
 
 HTML fortæller, hvad indholdet er. `header` indeholder navn og navigation. `main` er sidens vigtigste indhold. `section` samler en del med sin egen overskrift, og `article` bruges blandt andet til et selvstændigt projekt. `figure` og `figcaption` holder billede og billedtekst sammen. Footeren ligger efter hovedindholdet.
 
-Et link som `<a href="voksencrap.html">` åbner en anden side. Browseren kan derfor bruge tilbageknap og åbne casen direkte. En knap som `<button type="button">Åbn portfolio</button>` udfører en handling på den samme side. `aria-current="page"` fortæller, hvilken hovedside man er på. Skip-linket lader tastaturbrugere springe menuen over.
+Et link som `<a href="voksencrap.html">` åbner en anden side. Browseren kan derfor bruge tilbageknap og åbne casen direkte. En knap som heroens pauseknap udfører en handling på samme side. `aria-current="page"` fortæller, hvilken hovedside man er på. Skip-linket lader tastaturbrugere springe menuen over. Navigationen er Projekter, Kontakt, Om mig i både header og footer.
 
 ## CSS og forskellige skærme
 
@@ -23,12 +23,12 @@ Heroens billede og mørke gradient ligger bag teksten. De er placeret absolut, f
 ## Kameraets faser
 
 1. `loading`: En mørk baggrund og status vises, mens Three.js og modellen hentes. Spring-over virker allerede.
-2. `ready`: Modellen vises forfra. HTML-knappen ligger ved et punkt på kameragrebet.
-3. `animating`: Ét klik flytter den virtuelle synsvinkel rundt om kameraet. Modellen står stille. Derefter flyttes synsvinklen tættere på bagskærmens målte centrum.
+2. `ready`: Model, LCD-tekstur, poster og fonte er indlæst. Frontvisningen tegnes, og animationen startes automatisk fra indlæsningsfunktionen.
+3. `animating`: Den virtuelle synsvinkel bevæger sig rundt om kameraet. Modellen står stille. Derefter kommer synsvinklen tættere på bagskærmens målte centrum. Tilstandskontrollen forhindrer dobbelt start.
 4. LCD'ens hjørner oversættes til skærmpixels. Et kort preview udvides til hele vinduet og toner over i den rigtige HTML-forside.
 5. `finished`: Overlayet skjules, fokus flyttes til hovedindholdet, og 3D-ressourcer frigives.
 
-`fallback` viser status på den mørke baggrund med en fungerende vej ind, hvis 3D fejler. `sessionStorage` husker besøget i fanens session, så kameraet ikke gentages ved normal navigation. Et hjem-link med `#forside` kommer også direkte til indholdet. Ved reduceret bevægelse springes hele introen over.
+`fallback` åbner forsiden direkte, hvis 3D fejler eller indlæsningen tager over 12 sekunder. `sessionStorage` husker besøget i fanens session, så kameraet ikke gentages ved normal navigation. Et hjem-link med `#forside` kommer også direkte til indholdet. Ved reduceret bevægelse springes hele introen over.
 
 CSS og de almindelige sider er dine centrale HTML/CSS-eksempler til eksamen. Three.js er et afgrænset hjælpebibliotek til 3D; man behøver ikke forstå hele bibliotekets indre for at forklare, hvad de tre kamerafiler har ansvar for.
 

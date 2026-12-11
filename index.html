@@ -19,10 +19,6 @@
     <section class="camera-intro" aria-label="Kameraindgang" hidden>
       <div class="camera-stage" aria-hidden="true"></div>
       <p class="intro-name">Tobias Alstrup</p>
-      <button class="record-button" type="button">
-        <span aria-hidden="true"></span>
-        Åbn portfolio
-      </button>
       <a class="intro-skip" href="#forside">Spring intro over →</a>
       <p class="intro-status" role="status">Kameraet klargøres …</p>
     </section>
@@ -35,8 +31,8 @@
           </a>
           <nav class="site-nav" aria-label="Hovednavigation">
             <a href="projekter.html">Projekter</a>
-            <a href="om-mig.html">Om mig</a>
             <a href="kontakt.html">Kontakt</a>
+            <a href="om-mig.html">Om mig</a>
           </nav>
         </div>
       </header>
@@ -44,11 +40,11 @@
         <section class="hero">
           <div class="hero-media">
             <img
-              src="assets/images/hero-poster.webp"
+              src="assets/images/hero-poster-2026.webp"
               alt=""
               class=""
-              width="720"
-              height="404"
+              width="1440"
+              height="808"
             >
             <video
               data-hero-video
@@ -62,14 +58,10 @@
             ></video>
           </div>
           <div class="container hero-content">
-            <h1>
-              Videoproduktion
-              <br>
-              og webdesign
-            </h1>
+            <h1>Tobias Alstrup</h1>
             <p>
-              Jeg hedder Tobias. Jeg fortæller historier med film, humor og mit
-              eget visuelle udtryk.
+              Jeg laver film og hjemmesider med plads til humor, kant og et
+              personligt visuelt udtryk.
             </p>
             <a class="btn" href="projekter.html">Se mine projekter →</a>
           </div>
@@ -83,51 +75,35 @@
             Afspil baggrund
           </button>
         </section>
-        <section class="section">
+        <section class="section" aria-labelledby="demoreel-heading">
           <div class="container">
-            <h2 class="section-title">VoksenCrap på film</h2>
+            <h2 id="demoreel-heading" class="section-title">Min demoreel</h2>
             <div class="film-layout">
-              <iframe
-                class="video-embed"
-                src="https://www.youtube-nocookie.com/embed/ZZOPhWx0slg?rel=0"
-                title="VoksenCrap – reklamefilm"
-                width="1280"
-                height="720"
-                loading="lazy"
-                referrerpolicy="strict-origin-when-cross-origin"
-                allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                allowfullscreen
-              ></iframe>
-              <div>
-                <h3 class="accent-line">Min rolle i filmen</h3>
-                <p>
-                  Jeg var med til at udvikle idéen og optage filmen. Bagefter
-                  stod jeg for klipning, lyd og effekter.
-                </p>
-                <a class="text-link" href="voksencrap.html">
-                  Se hvordan jeg lavede den →
-                </a>
-              </div>
-            </div>
-            <section class="demoreel" aria-labelledby="demoreel-heading">
-              <h2 id="demoreel-heading">Demoreel</h2>
-              <p>
-                Et kort kig på film, klipning, lyd og effekter. Afspil reelen
-                med lyd, eller gå til de enkelte projekter nedenfor.
-              </p>
               <video
                 class="video-player"
                 controls
                 playsinline
                 preload="metadata"
-                poster="assets/images/hero-poster.webp"
+                poster="assets/images/hero-poster-2026.webp"
                 width="1920"
                 height="1080"
+                aria-label="Tobias Alstrups demoreel"
               >
                 <source src="assets/videos/demoreel.mp4" type="video/mp4">
                 Din browser understøtter ikke videoafspilleren.
               </video>
-            </section>
+              <div>
+                <h3 class="accent-line">Et indblik i mit arbejde</h3>
+                <p>
+                  Her har jeg samlet klip fra forskellige filmprojekter. Du får
+                  et indblik i, hvordan jeg arbejder med kameravinkler,
+                  klipning, lyd og visuelle effekter.
+                </p>
+                <a class="text-link" href="projekter.html">
+                  Se mine projekter →
+                </a>
+              </div>
+            </div>
           </div>
         </section>
         <section class="section dark">
@@ -136,11 +112,11 @@
             <div class="project-grid">
               <a class="project-card" href="voksencrap.html">
                 <img
-                  src="assets/images/voksencrap-reklame.webp"
+                  src="assets/images/voksencrap-reklame-2026.webp"
                   alt=""
                   class=""
-                  width="510"
-                  height="286"
+                  width="1020"
+                  height="572"
                   loading="lazy"
                 >
                 <div class="project-card-content">
@@ -152,14 +128,17 @@
                 </div>
               </a>
               <a class="project-card" href="tattooshop.html">
-                <img
-                  src="assets/images/tattooshop-hero.webp"
-                  alt=""
-                  class=""
-                  width="598"
-                  height="334"
-                  loading="lazy"
-                >
+                <div class="card-mockups tattoo-card" aria-hidden="true">
+                  <div class="device browser-device">
+                    <img
+                      src="assets/images/tattoo-home-2026.webp"
+                      alt=""
+                      width="2880"
+                      height="2048"
+                      loading="lazy"
+                    >
+                  </div>
+                </div>
                 <div class="project-card-content">
                   <h3>
                     Tattooshop
@@ -169,20 +148,32 @@
                 </div>
               </a>
               <a class="project-card vibe" href="vibe-n.html">
-                <img
-                  src="assets/images/vibe-n-forside.webp"
-                  alt=""
-                  class=""
-                  width="156"
-                  height="386"
-                  loading="lazy"
-                >
+                <div class="card-mockups vibe-card" aria-hidden="true">
+                  <div class="device phone-device">
+                    <img
+                      src="assets/images/vibe-home-2026.webp"
+                      alt=""
+                      width="390"
+                      height="966"
+                      loading="lazy"
+                    >
+                  </div>
+                  <div class="device phone-device">
+                    <img
+                      src="assets/images/vibe-festuge-2026.webp"
+                      alt=""
+                      width="364"
+                      height="1800"
+                      loading="lazy"
+                    >
+                  </div>
+                </div>
                 <div class="project-card-content">
                   <h3>
                     Vibe-N
                     <span aria-hidden="true">↗</span>
                   </h3>
-                  <p>Appdesign og prototyping</p>
+                  <p>Appdesign og prototyper</p>
                 </div>
               </a>
             </div>
@@ -198,8 +189,8 @@
           </div>
           <nav aria-label="Bundnavigation">
             <a href="projekter.html">Projekter</a>
-            <a href="om-mig.html">Om mig</a>
             <a href="kontakt.html">Kontakt</a>
+            <a href="om-mig.html">Om mig</a>
           </nav>
         </div>
       </footer>
