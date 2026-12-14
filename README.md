@@ -15,6 +15,8 @@ npm start
 
 ```sh
 npm run check
+npm run test:seo
+npm run test:scroll
 npm test
 npm run test:responsive
 npm run package
@@ -46,9 +48,23 @@ Kontrollér efter upload, at serveren leverer `.js` som JavaScript, `.glb` som b
 
 HTML-filerne indeholder deres eget indhold og navigation. Der kræves ikke JavaScript for at læse siderne eller følge links. Fælles styles sikrer ens udtryk. Ved ændring af navigationen skal den opdateres i alle syv HTML-filer.
 
+## Søgemetadata, deling og scroll-animationer
+
+Den bekræftede offentlige adresse er `https://tobiasalstrup.dk/` og står ét sted i `site.config.json`. `npm run metadata` opdaterer sidetitler, unikke beskrivelser, canonical, Open Graph, JSON-LD, `sitemap.xml` og `robots.txt`. Metadata skrives direkte i HTML og kræver ikke JavaScript i browseren. Kør kommandoen igen efter ændring af domæne eller undermappe; metadataindholdet vedligeholdes i `scripts/site-metadata.mjs`. `npm run package` gør det automatisk og kopierer også sitemap/robots til dist. Upload disse to filer sammen med sider og assets. Hvis sitet placeres i en undermappe, skal domænets robots.txt pege på det korrekte sitemap.
+
+Preview-billeder i `assets/images/social/` er 1200 × 630 JPEG-udgaver af de eksisterende originalmotiver. JSON-LD beskriver Person, WebSite, siderne og de tre projekter som CreativeWork. Projekterne bliver ikke tilskrevet Tobias som eneforfatter; uafklarede roller er fortsat markeret. Dette hjælper med at beskrive indholdet, men garanterer ikke placering eller omtale i søgemaskiner/AI-svar.
+
+Genskab delingsbilleder med `npm run images:social`, hvis kildebillederne udskiftes. `npm run test:seo` kontrollerer metadata, JSON-LD-syntaks, overskriftshierarki, sitemap, robots, billedmål og URL'er. Det er en lokal kontrol, ikke en bekræftelse på indeksering eller et resultat fra Googles testværktøjer.
+
+`js/scroll-reveal.js` bruger Intersection Observer og CSS-animationer på 620 ms med op til 180 ms forskydning på kort. Intet indhold skjules før observeren reagerer, og der er ingen afhængighed af animationen for navigation eller læsning. Første viewport, hero og direkte ankerpositioner forbliver rolige. Bevægelsen afspilles én gang pr. element og slås fra ved reduceret bevægelse. Der er intet ekstra bibliotek. VoksenCraps webapp-billeder har mindre beskæring fra 64rem; mobilvisningen bevares.
+
+Faglige referencer: [Googles vejledning om JavaScript og SEO](https://developers.google.com/search/docs/crawling-indexing/javascript/javascript-seo-basics), [sitemap](https://developers.google.com/search/docs/crawling-indexing/sitemaps/build-sitemap), [Open Graph](https://ogp.me/) og [Schema.org CreativeWork](https://schema.org/CreativeWork). Den offentlige domæneadgang er ikke verificeret endnu; efterkontrol på webhotellet er fortsat nødvendig.
+
 ## Kameraet
 
 En ny session viser det oprindelige kamera. Animationen starter automatisk, når GLB, LCD-tekstur, forsidens poster og fonte er indlæst. Ingen startknap eller fast startforsinkelse. Synsvinklen bevæger sig omkring det stationære kamera, retter sig mod LCD'en og kommer tættere på. En kort DOM-overgang udvider skærmens projicerede kanter til viewporten og afslører den allerede renderede HTML-forside. Forløbet varer ca. 3,2 sekunder plus en fade på 0,28 sekunder. Under indlæsning vises mørk baggrund, status og spring-over; det gamle Figma-kamerabillede indlæses ikke.
+
+“Se kameraintro igen” i forsidens footer starter en ny demo, også når sessionen husker det første besøg. Knappen vises først med JavaScript og er skjult ved reduceret bevægelse. Hver afspilning rydder tidligere canvas/overgang og bruger en ny indlæsningscontroller; et forløbsnummer forhindrer gamle callbacks i at påvirke en ny demo. Almindelig navigation starter fortsat ikke introen igen.
 
 Aktiv model er `assets/models/camera_obj_web.glb`, med det oprindelige kameras målte LCD-flade. Den fine overfladestruktur fra `js/camera-materials.js` bruges på kamerahuset. EOS R8-forsøgene er bevaret som historik og indlæses ikke. Lyssætningen er bevaret.
 

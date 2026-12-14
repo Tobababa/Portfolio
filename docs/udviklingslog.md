@@ -1,4 +1,16 @@
-# Udviklingslog — opdateret 11. december 2026
+# Udviklingslog — opdateret 14. december 2026
+
+## 14. december: webapp-mockups, scroll, metadata og intro-demo
+
+Tobias bad om mindre zoom på VoksenCraps desktop-skærmbilleder, diskrete scroll-animationer, individuelle metadata samt SEO/GEO. Codex læste den eksisterende kode, Git-status, Figma-desktop/mobil og style tile. Mobilvisningen af app-billederne er bevaret. Fra 64rem får de tre app-skærme 610 px høje flader med smallere, proportionelle mobilrammer. Det viser langt mere af designet end tidligere full-width cover-beskæring.
+
+Scroll bygger på Intersection Observer og CSS. Indholdet skjules ikke på forhånd; en kort fade/14 px bevægelse starter ved indgang i vinduet. Billeder bruger en næsten umærkelig skalaændring. 620 ms og 0/90/180 ms kortforsinkelse holder effekten afdæmpet. WeakSet og unobserve forhindrer gentagelse. Reduceret bevægelse, manglende/defekt observer og ingen JavaScript efterlader indholdet synligt. Projektoversigtens kort har nu h2 efter sidens h1, med genbrug af de eksisterende kortstyles. “Videoredigering” præciserer ét sted det eksisterende ord “klipning” på Om mig.
+
+Publiceringsadressen manglede i projektet. Codex spurgte efter den; Tobias svarede først med et ekstra ønske om en demo-knap og bekræftede derefter tobiasalstrup.dk. `site.config.json` bruger nu https://tobiasalstrup.dk/. Generatoren skriver syv unikke titler/beskrivelser, canonical, Open Graph, JSON-LD, sitemap og robots i de statiske filer før upload. Der er intet runtime-kald til metadata eller Figma. Open Graph-billeder er særskilte JPEG-udgaver af eksisterende materiale; ingen nye motiver eller personlige oplysninger er opfundet. Person, WebSite og CreativeWork beskriver kun kendte oplysninger; gruppeprojekter får ikke Tobias tilskrevet som eneforfatter. Opdatering af metadata og pakning fungerer også med en senere undermappe i den fælles adresse.
+
+“Se kameraintro igen” i forsidens footer genbruger den eksisterende indlæsning og scene. Knappen omgår kun sessionens gentagelsesstop ved brugerens udtrykkelige klik. Events registreres én gang, canvas ryddes mellem afspilninger, og et forløbsnummer beskytter imod sene callbacks. Demoen skjules ved reduceret bevægelse; skip, fokus og almindelig navigation bevares. Originalmodel, lys og orbit/LCD-geometri er uændret.
+
+Lokale tests er udvidet med metadata-/SEO-kontrol, scroll-once/stagger/fallback og to gentagne demoafspilninger ved både 390 og 1440 px. Den visuelle kontrol fandt ingen strækning af app-billederne. Tekniske testresultater står i testnoter. Det er ikke en målgruppebrugertest. Offentlig domæneadgang kunne ikke bekræftes i webværktøjet; upload og efterkontrol er ikke foretaget. Der gives ingen garanti for søgeresultater eller AI-omtale.
 
 ## 11. december: seneste Figma og automatisk intro
 

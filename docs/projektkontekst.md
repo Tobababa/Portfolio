@@ -1,6 +1,18 @@
-# Aktuel projektstatus — 11. december 2026
+# Aktuel projektstatus — 14. december 2026
 
 Dette er den lokale opdatering til Tobias' leverede projektkontekst. Den store historiske kontekst i Downloads er bevaret. Seneste brugerbeskeder gælder fortsat.
+
+## Seneste: desktop-mockups, scroll-animationer, SEO og intro-demo
+
+Tobias har bekræftet domænet `tobiasalstrup.dk`. Konfigurationen bruger `https://tobiasalstrup.dk/` i canonical, Open Graph, sitemap og JSON-LD. Domæneadgang/HTTPS på det færdige webhotel skal stadig kontrolleres. Intet er publiceret eller pushet.
+
+VoksenCraps tre webapp-billeder er zoomet ud i desktop-billedbokse på 610 px med mørke mobilrammer. Mobilens layout er uændret. Projektoversigten har nu h2 på kortene efter h1; øvrigt design og semantik er bevaret. Om mig bruger ordet videoredigering som en naturlig præcisering af klipning.
+
+Alle sider har diskrete Intersection Observer/CSS-scroll-animationer med reduceret bevægelse og synligt indhold uden JavaScript. Alle syv sider har unikke sidetitler og beskrivelser, Open Graph/JPEG-previews, canonical, JSON-LD og fælles sitemap/robots. Ingen personlige fakta, kundeerfaring eller rolleoplysninger er opfundet. Generering: npm run metadata; produktionspakning medtager også SEO-filerne.
+
+Efter yderligere ønske er der en “Se kameraintro igen”-knap i forsidens footer. Den afspiller det eksisterende kamera igen på brugerens initiativ. Den automatiske start ved et nyt besøg og skip/fallback bevares. Knappen er skjult ved reduceret bevægelse.
+
+Faktiske kontroller og kendte begrænsninger står i testnoter. Næste trin er fortsat Tobias' gennemgang, relevant målgruppebrugertest, præcise casebidrag og uploadkontrol på webhotellet.
 
 ## Seneste: opdateret Figma og automatisk kameraintro
 

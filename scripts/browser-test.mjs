@@ -242,8 +242,24 @@ try {
     assert.equal(await p.locator(".camera-intro").isVisible(), false);
     await p.goto(base + "/index.html");
     assert.equal(await p.locator(".camera-intro").isVisible(), false);
+    for (let replay = 0; replay < 2; replay++) {
+      await p.locator("[data-replay-intro]").click();
+      await p.locator("[data-replay-intro]").dispatchEvent("click");
+      await p.locator('.camera-intro[data-state="animating"]').waitFor();
+      assert.equal(await p.locator(".camera-stage canvas").count(), 1);
+      await p.locator(".camera-intro").waitFor({ state: "hidden" });
+      assert.equal(
+        await p.locator("#site-content").evaluate((el) => el.inert),
+        false,
+      );
+      assert.equal(
+        await p.evaluate(() => document.activeElement.id),
+        "forside",
+      );
+      assert.equal(await p.locator(".camera-stage canvas").count(), 0);
+    }
     report.intro.push(
-      `Automatisk orbit/LCD efter modelklar, tastatur, resize, hjem-link og reload: ${width}px OK`,
+      `Automatisk orbit/LCD efter modelklar, tastatur, resize, hjem-link, reload og to demo-afspilninger: ${width}px OK`,
     );
     await ctx.close();
   }

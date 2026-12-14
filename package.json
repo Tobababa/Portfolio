@@ -19,6 +19,10 @@
   "private": true,
   "type": "module",
   "scripts": {
+    "metadata": "node scripts/site-metadata.mjs",
+    "images:social": "node scripts/prepare-social-images.mjs",
+    "test:seo": "node scripts/seo-test.mjs",
+    "test:scroll": "node scripts/scroll-test.mjs",
     "start": "node scripts/serve.mjs",
     "check": "node scripts/check.mjs",
     "test": "node scripts/browser-test.mjs",

@@ -397,13 +397,13 @@ p + p {
   width: 100%;
   padding: 1.1rem;
 }
-.project-card h3 {
+.project-card :is(h2, h3) {
   position: relative;
   padding-right: 2rem;
   font-size: 1.7rem;
   overflow-wrap: anywhere;
 }
-.project-card h3 span {
+.project-card :is(h2, h3) span {
   position: absolute;
   right: 0;
   top: 0.2rem;
@@ -553,6 +553,9 @@ p + p {
   font-size: 0.875rem;
   color: var(--body);
   margin-top: 0.65rem;
+}
+.webapp-preview {
+  display: contents;
 }
 .gallery-grid.tattoo img {
   height: auto;
@@ -954,11 +957,11 @@ p + p {
   .project-card-content {
     padding: 1.5rem;
   }
-  .project-card h3 {
+  .project-card :is(h2, h3) {
     font-size: clamp(1.5rem, 2.2vw, 1.9375rem);
   }
-  .project-grid > .project-card:first-child h3,
-  .project-entry:first-child .project-card h3 {
+  .project-grid > .project-card:first-child :is(h2, h3),
+  .project-entry:first-child .project-card :is(h2, h3) {
     font-size: clamp(2rem, 3.05vw, 2.75rem);
   }
   .project-card p {
@@ -1088,6 +1091,27 @@ p + p {
 }
 /* Billeder og video får først sidekolonner, når der er plads til læsbar tekst. */
 @media (min-width: 64rem) {
+  /* VoksenCrap: vis mere af mobilskærmene i rummelige desktop-mockups. */
+  .voksencrap-gallery .webapp-preview {
+    height: 610px;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    padding: 2rem;
+    overflow: hidden;
+    border-radius: 6px;
+    background: #e8dad0;
+  }
+  .voksencrap-gallery .webapp-preview img {
+    flex: none;
+    width: min(100%, 17.5rem);
+    height: auto;
+    max-height: none;
+    object-fit: contain;
+    border: 7px solid #222227;
+    border-radius: 1.4rem;
+    box-shadow: 0 14px 24px #00000030;
+  }
   .learning {
     display: grid;
     grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
@@ -1124,6 +1148,52 @@ p + p {
   .case-videos {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
+}
+/* Ingen skjult starttilstand: også uden JavaScript kan alt læses og fokuseres. */
+@keyframes reveal-content {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes reveal-image {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .scroll-reveal.is-revealing {
+    animation: reveal-content 620ms cubic-bezier(0.2, 0.65, 0.3, 1) both;
+  }
+  .scroll-reveal.reveal-image.is-revealing {
+    animation-name: reveal-image;
+  }
+  .scroll-reveal.reveal-step-1 {
+    animation-delay: 90ms;
+  }
+  .scroll-reveal.reveal-step-2 {
+    animation-delay: 180ms;
+  }
+  .scroll-reveal:focus-within {
+    animation: none;
+  }
+}
+.intro-replay {
+  border: 0;
+  background: transparent;
+  color: var(--accent);
+  font-size: 0.8125rem;
+  padding-inline: 0;
+  min-height: 44px;
 }
 @media (prefers-reduced-motion: reduce) {
   *,

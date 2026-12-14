@@ -1,4 +1,17 @@
-# Testnoter — opdateret 11. december 2026
+# Testnoter — opdateret 14. december 2026
+
+## 14. december: scroll, SEO, desktop-mockups og demo-knap
+
+- HTML/CSS/JavaScript og lokale filreferencer består den eksisterende kontrol for alle syv sider.
+- `npm run test:seo`: unikke titler og beskrivelser, lang/viewport, én canonical, Open Graph-adresser, 1200 × 630 JPEG-previews, JSON-LD-syntaks og typer, ét h1/logisk h2/h3, syv sitemap-URL'er og robots tilladelse. Baseadresse: https://tobiasalstrup.dk/. En alternativ undermappe kontrolleres også uden at ændre produktionens adresse.
+- `npm run test:scroll`: faktisk CSS-animationstart måles ved 390 og 1440 px. Projektkort animeres én gang med 0/90/180 ms forsinkelse. Op/ned-scroll gentager ikke animationen. Dokumenthøjden er uændret. Reduceret bevægelse stopper effekter; ingen JavaScript, manglende observer og en observer, som kaster en fejl, efterlader kortene synlige.
+- VoksenCrap: desktop-boksens højde er 610 px, billedindholdets bredde 266 px ved 1440 px og object-fit contain; billedets naturlige proportioner er bevaret. Mobilen bruger fortsat det tidligere 350 × 350 cover-felt ved 390 px. Screenshots er visuelt gennemgået. De tre skærmbilleder viser nu markant mere af appen på desktop.
+- Den fulde browsertest består 35 side-/breddekombinationer, navigation, mail, native demoreel-afspilning/pause/søgning og introens normal-/fejlforløb. Automatisk model/LCD-overgang og to efterfølgende demo-afspilninger ved både 390 og 1440 px består. Ekstra klik starter ikke parallelle scener; canvas frigives, og fokus/scroll/inert genskabes efter hver afspilning. Normal navigation gentager fortsat ikke introen.
+- Seneste axe-kørsel rapporterede ingen overtrædelser i de syv testede sider. Tidligere dokumenterede fejl inde i YouTubes afspillere kan variere med deres indlæsning og version; dette er ikke en fuld WCAG-audit.
+- Ingen lokale HTTP-fejl eller uafklarede JavaScript-exceptions i den fulde browsertest. SEO-testen er en lokal kodekontrol, ikke en ekstern Schema.org-/Google-validering eller en bekræftelse på indeksering.
+- Den brede responsive test består 63 kombinationer af syv sider og ni viewportstørrelser (320 × 568 til 2560 × 1440 inklusive liggende mobil). Ingen vandret overflow, delte korttitler eller footer, der ikke når bunden. Produktionspakken er genereret og HTML-/SEO-kontrolleret efter pakning.
+
+Offentlig HTTPS-adgang til domænet kunne ikke verificeres via webværktøjet. Liveindlæsning, sitemap/robots, sociale previews, canonical-svar og videoer skal kontrolleres på webhotellet efter upload. Der er ikke udført en ny målgruppebrugertest eller publicering.
 
 ## 11. december: Figma-opdatering og automatisk kamera
 

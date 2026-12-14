@@ -33,3 +33,13 @@ Heroens billede og mørke gradient ligger bag teksten. De er placeret absolut, f
 CSS og de almindelige sider er dine centrale HTML/CSS-eksempler til eksamen. Three.js er et afgrænset hjælpebibliotek til 3D; man behøver ikke forstå hele bibliotekets indre for at forklare, hvad de tre kamerafiler har ansvar for.
 
 De indlejrede casefilm er `iframe`-elementer med hver sin titel og tilladelse til fuldskærm. De viser YouTube-afspilleren inde i portfolioen. Demoreelen bruger fortsat et almindeligt `video`-element med en lokal MP4.
+
+## Scroll og søgemetadata
+
+Intersection Observer giver besked, når en overskrift, tekst eller et kort kommer ind i vinduet. JavaScript tilføjer da en klasse, og CSS animerer opacity og transform i 620 ms. Et WeakSet husker de elementer, som allerede har været vist. Elementet fjernes derefter fra observeren. Op til 180 ms forskydning giver en rolig rækkefølge på projektkort. Udgangspunktet er almindeligt synligt HTML-indhold, så en JavaScript-fejl ikke efterlader en tom side. Reduceret bevægelse slår effekterne fra.
+
+Sidens title og description fortæller, hvad netop den side handler om. Open Graph angiver teksten og billedet ved deling. Canonical peger på den foretrukne offentlige adresse. Sitemap lister de syv indholdssider, og robots tillader adgang. De bliver skrevet i filerne før upload, ikke lavet af browser-JavaScript. Publiceringsadressen samles i site.config.json.
+
+JSON-LD er data i et script-element, ikke kode som udføres. Her beskrives Tobias som Person, portfolioet som WebSite og projekterne som CreativeWork. Det supplerer den synlige tekst og giver ikke nye påstande eller en garanti for søgeresultater. Projektgruppernes arbejde må ikke forveksles med Tobias' egne opgaver.
+
+Demo-knappen genbruger initialize-funktionen med et eksplicit replay-flag. Det tillader et nyt forløb trods sessionStorage, mens almindelige hjem-links stadig springer introen over. Hvert forløb har sit eget nummer, så et sent svar fra et tidligere modeldownload ikke kan afslutte den næste demo.

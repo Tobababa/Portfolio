@@ -2,6 +2,12 @@
 
 Alle viste projekter og filmstills kommer fra Tobias' materialer eller hans aktuelle Figma-fil. Moodboardets inspirationsbilleder bruges ikke som egne produktioner. Figma-frames er ikke brugt som færdige websider.
 
+## Delingsbilleder — 14. december 2026
+
+`assets/images/social/` indeholder syv JPEG-filer på 1200 × 630 til Open Graph: portfolio/kontakt fra hero-poster-2026, projekter/tattooshop fra tattoo-home-2026, voksencrap fra voksencrap-reklame-2026, vibe-n fra vibe-home-2026 og om-mig fra den eksisterende silhuet. De bevarer kildebilledernes proportioner med portfolioens egne baggrundsfarver. Størrelserne er ca. 14–142 kB. Originalerne er bevaret. Genskab med `npm run images:social`; ingen AI-genererede portrætter eller nye projektbilleder er indsat.
+
+Den bekræftede offentlige baseadresse er `https://tobiasalstrup.dk/`. Den bruges i de absolutte delingslinks, canonical og sitemap. Billedernes tilgængelighed på webhotellet er endnu ikke kontrolleret.
+
 ## Opdateret Figma — 11. december 2026
 
 Nye filer med `-2026` er særskilte WebP-udgaver af de nyeste billedlag. Originale, tidligere webfiler er bevaret. Der er ikke genereret nye projektmotiver eller opskaleret små skærmbilleder til kunstige detaljer. Figma-filen er `diGAwps9E3XkzzpGK0MHKf`.

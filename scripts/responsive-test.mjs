@@ -49,13 +49,12 @@ try {
           footerGap: innerHeight - footer.bottom,
           footerLeft: footer.left,
           footerRight: footer.right,
-          cardTitles: [...document.querySelectorAll(".project-card h3")].map(
-            (h) => ({
-              text: h.textContent.trim(),
-              lines:
-                h.clientHeight / parseFloat(getComputedStyle(h).lineHeight),
-            }),
-          ),
+          cardTitles: [
+            ...document.querySelectorAll(".project-card :is(h2, h3)"),
+          ].map((h) => ({
+            text: h.textContent.trim(),
+            lines: h.clientHeight / parseFloat(getComputedStyle(h).lineHeight),
+          })),
         };
       });
       results.push({ file, ...result });

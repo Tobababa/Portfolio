@@ -1,5 +1,5 @@
 {
-  "dato": "2026-12-11",
+  "dato": "2026-12-14",
   "miljoe": "Lokal HTTP-server, Chrome/Playwright på Windows",
   "hovedkontrol": {
     "pages": [
@@ -286,8 +286,8 @@
     ],
     "intro": [
       "Reduceret bevægelse: ingen intro eller automatisk video. Skip-link virker.",
-      "Automatisk orbit/LCD efter modelklar, tastatur, resize, hjem-link og reload: 390px OK",
-      "Automatisk orbit/LCD efter modelklar, tastatur, resize, hjem-link og reload: 1440px OK",
+      "Automatisk orbit/LCD efter modelklar, tastatur, resize, hjem-link, reload og to demo-afspilninger: 390px OK",
+      "Automatisk orbit/LCD efter modelklar, tastatur, resize, hjem-link, reload og to demo-afspilninger: 1440px OK",
       "failure: indhold og navigation OK",
       "loading: indhold og navigation OK",
       "timeout: indhold og navigation OK",
@@ -307,50 +307,7 @@
       },
       {
         "file": "voksencrap.html",
-        "violations": [
-          {
-            "id": "aria-allowed-attr",
-            "impact": "critical",
-            "nodes": [
-              [
-                "iframe[title=\"VoksenCrap – reklamefilm\"]",
-                ".ytmVideoInfoVideoTitle"
-              ],
-              [
-                "iframe[title=\"VoksenCrap – Prep din opvasker\"]",
-                ".ytmVideoInfoVideoTitle"
-              ]
-            ]
-          },
-          {
-            "id": "aria-prohibited-attr",
-            "impact": "serious",
-            "nodes": [
-              [
-                "iframe[title=\"VoksenCrap – reklamefilm\"]",
-                "#movie_player"
-              ],
-              [
-                "iframe[title=\"VoksenCrap – Prep din opvasker\"]",
-                "#movie_player"
-              ]
-            ]
-          },
-          {
-            "id": "button-name",
-            "impact": "critical",
-            "nodes": [
-              [
-                "iframe[title=\"VoksenCrap – reklamefilm\"]",
-                ".ytmVideoInfoChannelAvatar"
-              ],
-              [
-                "iframe[title=\"VoksenCrap – Prep din opvasker\"]",
-                ".ytmVideoInfoChannelAvatar"
-              ]
-            ]
-          }
-        ]
+        "violations": []
       },
       {
         "file": "tattooshop.html",
@@ -749,7 +706,7 @@
       "width": 768,
       "height": 1024,
       "overflow": false,
-      "footerGap": -0.203125,
+      "footerGap": 0.296875,
       "footerLeft": 0,
       "footerRight": 768,
       "cardTitles": []
@@ -1245,15 +1202,73 @@
       "cardTitles": []
     }
   ],
-  "tekstforstoerrelse": {
-    "bredde": 320,
-    "procent": 200,
+  "scrollOgMockups": {
+    "report": [
+      {
+        "width": 390,
+        "animationOnce": true,
+        "stagger": true,
+        "noLayoutShift": true,
+        "reducedMotion": true
+      },
+      {
+        "width": 1440,
+        "animationOnce": true,
+        "stagger": true,
+        "noLayoutShift": true,
+        "reducedMotion": true
+      },
+      {
+        "mode": "no-js",
+        "contentVisible": true
+      },
+      {
+        "mode": "no-observer",
+        "contentVisible": true
+      },
+      {
+        "mode": "broken-observer",
+        "contentVisible": true
+      },
+      {
+        "mode": "reduced-motion",
+        "contentVisible": true
+      },
+      {
+        "width": 390,
+        "preview": {
+          "width": 350,
+          "height": 350,
+          "naturalWidth": 390,
+          "naturalHeight": 844,
+          "fit": "cover"
+        }
+      },
+      {
+        "width": 1440,
+        "preview": {
+          "width": 266,
+          "height": 576,
+          "naturalWidth": 390,
+          "naturalHeight": 844,
+          "fit": "contain"
+        }
+      }
+    ],
+    "errors": []
+  },
+  "seo": {
+    "base": "https://tobiasalstrup.dk/",
     "sider": 7,
-    "vandretOverflow": false
+    "previewBilleder": 7,
+    "sitemapSider": 7,
+    "resultat": "npm run test:seo bestået; lokal syntaks-, URL-, billed- og indholdskontrol"
   },
   "begraensninger": [
+    "Ingen ekstern Schema.org-/Google-validering eller bekræftet indeksering",
     "Ingen fysisk enhedstest eller fuld WCAG-audit",
-    "Tre registrerede fejltyper inde i eksterne YouTube-afspillere",
-    "Ingen målgruppebrugertest eller uploadkontrol i denne arbejdsgang"
+    "YouTubes indlejrede afspillere kan variere",
+    "Domæneadgang og efterkontrol på webhotellet er ikke verificeret",
+    "Ingen ny målgruppebrugertest eller publicering"
   ]
 }
