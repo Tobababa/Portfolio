@@ -29,23 +29,31 @@ try {
     await p.locator(".project-grid").scrollIntoViewIfNeeded();
     for (const card of await p.locator(".project-card").all()) {
       await card.scrollIntoViewIfNeeded();
-      await p.waitForTimeout(900);
+      await p.waitForFunction(
+        (el) => el.classList.contains("is-revealing"),
+        await card.elementHandle(),
+      );
+      await card.evaluate(async (el) => {
+        await Promise.all(
+          el.getAnimations().map((animation) => animation.finished),
+        );
+      });
     }
     await p.waitForTimeout(1000);
-    const cards = await p
-      .locator(".project-card")
-      .evaluateAll((els) =>
-        els.map((el) => ({
-          opacity: getComputedStyle(el).opacity,
-          delay: getComputedStyle(el).animationDelay,
-          count: window.revealCounts[el.dataset.testRevealId],
-        })),
-      );
+    const cards = await p.locator(".project-card").evaluateAll((els) =>
+      els.map((el) => ({
+        opacity: getComputedStyle(el).opacity,
+        delay: getComputedStyle(el).animationDelay,
+        duration: getComputedStyle(el).animationDuration,
+        count: window.revealCounts[el.dataset.testRevealId],
+      })),
+    );
     assert.ok(cards.every((c) => c.opacity === "1" && c.count === 1));
     assert.deepEqual(
       cards.map((c) => c.delay),
-      ["0s", "0.09s", "0.18s"],
+      ["0.12s", "0.32s", "0.52s"],
     );
+    assert.ok(cards.every((c) => c.duration === "1.2s"));
     assert.equal(
       await p.evaluate(() => document.documentElement.scrollHeight),
       before,

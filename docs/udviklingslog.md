@@ -1,5 +1,13 @@
 # Udviklingslog — opdateret 14. december 2026
 
+## 14. december: langsommere, tydeligere scroll-animationer
+
+Tobias oplevede, at de korte animationer lignede lag. Varigheden er derfor ændret fra 620 til 1200 ms, bevægelsen fra 10–14 til 38–44 px og kurven til en blød ease-out. Fade går fortsat hele vejen fra 0 til 1. Startpausen er 120 ms, og forskydningen mellem projektkort og sideordnede galleri-/tekstfelter er 200 ms. Ingen kamera-, billed- eller layoutsider er ændret.
+
+Indhold under folden klargøres nu først af en fungerende observer og får sin skjulte starttilstand før indgang i vinduet. Det fjerner blinket fra synligt indhold til begyndelsen af fade-animationen. Indholdet i første viewport og heroen klargøres ikke. Ved manglende JavaScript/observer eller initialiseringsfejl er indholdet synligt. Fokus fjerner animationstilstanden permanent for elementet, og reduceret bevægelse afbryder effekterne.
+
+Chrome-kontrol ved 390 og 1440 px viste en faktisk varighed på 1200 ms, 120 ms startpause, opacity 0 og 44 px ved start. Efter 300 ms var opacity ca. 0,594 og forskydningen ca. 17,85 px. Tastaturfokus forblev synligt efter at fokus flyttedes videre. Scroll-testen kontrollerer også én afspilning, 120/320/520 ms start på kortene, uændret dokumenthøjde og fallback/reduceret bevægelse. Dette er teknisk afprøvning efter Tobias' feedback, ikke en ny målgruppebrugertest.
+
 ## 14. december: ens billedbaggrund og tydeligere Premiere Pro
 
 Efter Tobias' visuelle feedback har filmstill-billedet fået samme grå farve (#e8dad0) som app-mockupperne. Desktopfladen har samme højde som nabofeltet, så billedteksterne flugter. På mobil har filmstill-billedet en mindre grå ramme og bevarer sine proportioner.

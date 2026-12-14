@@ -1,5 +1,9 @@
 # Testnoter — opdateret 14. december 2026
 
+## Seneste: langsommere scroll-animationer
+
+Animationerne er kontrolleret i Chrome ved 390 og 1440 px. Faktisk CSS-varighed: 1200 ms. Første startpause: 120 ms; projektkortenes forsinkelser er 120/320/520 ms. Begyndelsen har opacity 0 og translateY 44 px. Efter 300 ms er opacity ca. 0,594 og translateY ca. 17,85 px, hvilket bekræfter en gradvis overgang. Mobil-/desktopbilleder af denne fase er visuelt gennemgået. Kun transform og opacity animeres; dokumenthøjden ændres ikke. Gentagen scroll starter ikke nye animationer. Fokus viser kortet straks og efterlader det synligt, når fokus flyttes videre. Manglende/defekt observer, ingen JavaScript og reduceret bevægelse kontrolleres fortsat. Kameraets kode og øvrige layout er uændret i denne rettelse.
+
 ## Seneste billedrettelse efter Tobias' feedback
 
 Filmstill og Premiere Pro-felt har samme grå baggrund som app-felterne. Filmstill og appens nabofelt har identisk højde på desktop. Begge Premiere-eksempler er synlige som større udsnit uden dokumentets hvide margener; visuel kontrol afslørede først en konflikt med den gamle max-height-regel, som er rettet med en mere præcis selector. Originalbilledet er bevaret. Afprøvet ved 320, 390, 768, 1024 og 1440 px uden vandret overflow eller JavaScript-exceptions. Visuelt gennemgået på mobil og desktop. Den eksisterende HTML/CSS/JS-kontrol består; kamera og video er ikke ændret i denne rettelse.

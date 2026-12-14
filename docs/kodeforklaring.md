@@ -36,7 +36,7 @@ De indlejrede casefilm er `iframe`-elementer med hver sin titel og tilladelse ti
 
 ## Scroll og søgemetadata
 
-Intersection Observer giver besked, når en overskrift, tekst eller et kort kommer ind i vinduet. JavaScript tilføjer da en klasse, og CSS animerer opacity og transform i 620 ms. Et WeakSet husker de elementer, som allerede har været vist. Elementet fjernes derefter fra observeren. Op til 180 ms forskydning giver en rolig rækkefølge på projektkort. Udgangspunktet er almindeligt synligt HTML-indhold, så en JavaScript-fejl ikke efterlader en tom side. Reduceret bevægelse slår effekterne fra.
+Intersection Observer giver besked, når en overskrift, tekst eller et kort kommer ind i vinduet. Efter en kort pause på 120 ms animerer CSS opacity fra 0 til 1 og flytter elementet 38–44 px op på plads i 1200 ms. Ease-out-kurven lader bevægelsen lande roligt. Sideordnede elementer har 200 ms mellem deres start. Et WeakSet husker de elementer, som allerede har været vist, og de fjernes fra observeren. Kun en fungerende observer tilføjer klargøringsklassen under folden; uden JavaScript er HTML synligt. Fejl ved klargøring fjerner klasserne igen. Tastaturfokus viser elementet straks og markerer det som vist, så det ikke forsvinder, når fokus flyttes videre. Reduceret bevægelse slår effekterne fra.
 
 Sidens title og description fortæller, hvad netop den side handler om. Open Graph angiver teksten og billedet ved deling. Canonical peger på den foretrukne offentlige adresse. Sitemap lister de syv indholdssider, og robots tillader adgang. De bliver skrevet i filerne før upload, ikke lavet af browser-JavaScript. Publiceringsadressen samles i site.config.json.
 

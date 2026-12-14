@@ -35,6 +35,10 @@
   --content: 82rem;
   --section: clamp(2.5rem, 5vw, 4.5rem);
   --radius: 3px;
+  --reveal-duration: 1200ms;
+  --reveal-offset: 44px;
+  --reveal-delay: 120ms;
+  --reveal-stagger: 200ms;
 }
 * {
   box-sizing: border-box;
@@ -1200,11 +1204,11 @@ p + p {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
-/* Ingen skjult starttilstand: også uden JavaScript kan alt læses og fokuseres. */
+/* Klasserne tilføjes kun af en fungerende observer; HTML er synligt uden JavaScript. */
 @keyframes reveal-content {
   from {
     opacity: 0;
-    transform: translateY(14px);
+    transform: translateY(var(--reveal-offset));
   }
   to {
     opacity: 1;
@@ -1214,7 +1218,7 @@ p + p {
 @keyframes reveal-image {
   from {
     opacity: 0;
-    transform: translateY(10px) scale(0.985);
+    transform: translateY(38px) scale(0.985);
   }
   to {
     opacity: 1;
@@ -1222,20 +1226,28 @@ p + p {
   }
 }
 @media (prefers-reduced-motion: no-preference) {
+  .scroll-reveal {
+    opacity: 0;
+    transform: translateY(var(--reveal-offset));
+  }
   .scroll-reveal.is-revealing {
-    animation: reveal-content 620ms cubic-bezier(0.2, 0.65, 0.3, 1) both;
+    animation: reveal-content var(--reveal-duration)
+      cubic-bezier(0.22, 0.61, 0.36, 1) both;
+    animation-delay: var(--reveal-delay);
   }
   .scroll-reveal.reveal-image.is-revealing {
     animation-name: reveal-image;
   }
   .scroll-reveal.reveal-step-1 {
-    animation-delay: 90ms;
+    animation-delay: calc(var(--reveal-delay) + var(--reveal-stagger));
   }
   .scroll-reveal.reveal-step-2 {
-    animation-delay: 180ms;
+    animation-delay: calc(var(--reveal-delay) + var(--reveal-stagger) * 2);
   }
   .scroll-reveal:focus-within {
-    animation: none;
+    animation: none !important;
+    opacity: 1;
+    transform: none;
   }
 }
 .intro-replay {

@@ -1,4 +1,4 @@
-// Indholdet er synligt som udgangspunkt. Kun elementer på vej ind får en kort animation.
+// HTML er synligt som udgangspunkt. En fungerende observer klargør indhold under folden.
 (() => {
   const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
   if (motion.matches || !("IntersectionObserver" in window)) return;
@@ -19,7 +19,9 @@
   let observer;
   function stop() {
     observer?.disconnect();
-    candidates.forEach((element) => element.classList.remove("is-revealing"));
+    candidates.forEach((element) =>
+      element.classList.remove("scroll-reveal", "is-revealing"),
+    );
   }
   try {
     observer = new IntersectionObserver(
@@ -30,11 +32,12 @@
             return;
           seen.add(target);
           observer.unobserve(target);
-          if (!motion.matches && !target.contains(document.activeElement))
-            target.classList.add("is-revealing");
+          if (motion.matches || target.contains(document.activeElement))
+            target.classList.remove("scroll-reveal");
+          else target.classList.add("is-revealing");
         });
       },
-      { threshold: 0, rootMargin: "0px 0px -24px 0px" },
+      { threshold: 0, rootMargin: "0px 0px -40px 0px" },
     );
 
     candidates.forEach((element) => {
@@ -54,8 +57,27 @@
         element.classList.add(
           `reveal-step-${Math.min(cards.indexOf(element), 2)}`,
         );
+      } else {
+        const groupItem = element.closest(
+          ".gallery-grid > figure, .case-copy > section",
+        );
+        if (groupItem) {
+          const siblings = [...groupItem.parentElement.children];
+          const columns = getComputedStyle(
+            groupItem.parentElement,
+          ).gridTemplateColumns.split(" ").length;
+          const step = Math.min(siblings.indexOf(groupItem) % columns, 2);
+          element.classList.add(`reveal-step-${step}`);
+        }
       }
       observer.observe(element);
+    });
+    document.addEventListener("focusin", (event) => {
+      const target = event.target.closest(".scroll-reveal");
+      if (!target) return;
+      seen.add(target);
+      observer.unobserve(target);
+      target.classList.remove("scroll-reveal", "is-revealing");
     });
     document.addEventListener("portfolio:intro-finished", () => {
       candidates
