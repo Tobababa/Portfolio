@@ -1,5 +1,9 @@
 # Testnoter — opdateret 14. december 2026
 
+## Seneste billedrettelse efter Tobias' feedback
+
+Filmstill og Premiere Pro-felt har samme grå baggrund som app-felterne. Filmstill og appens nabofelt har identisk højde på desktop. Begge Premiere-eksempler er synlige som større udsnit uden dokumentets hvide margener; visuel kontrol afslørede først en konflikt med den gamle max-height-regel, som er rettet med en mere præcis selector. Originalbilledet er bevaret. Afprøvet ved 320, 390, 768, 1024 og 1440 px uden vandret overflow eller JavaScript-exceptions. Visuelt gennemgået på mobil og desktop. Den eksisterende HTML/CSS/JS-kontrol består; kamera og video er ikke ændret i denne rettelse.
+
 ## 14. december: scroll, SEO, desktop-mockups og demo-knap
 
 - HTML/CSS/JavaScript og lokale filreferencer består den eksisterende kontrol for alle syv sider.

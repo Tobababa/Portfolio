@@ -1,5 +1,11 @@
 # Udviklingslog — opdateret 14. december 2026
 
+## 14. december: ens billedbaggrund og tydeligere Premiere Pro
+
+Efter Tobias' visuelle feedback har filmstill-billedet fået samme grå farve (#e8dad0) som app-mockupperne. Desktopfladen har samme højde som nabofeltet, så billedteksterne flugter. På mobil har filmstill-billedet en mindre grå ramme og bevarer sine proportioner.
+
+Premiere Pro blev tidligere vist som en hel A4-side med store hvide margener. De to faktiske skærmbilleder vises nu som større CSS-udsnit af den samme kildefil, ved siden af hinanden på desktop og stablet på mindre skærme. Originalen er uændret, og begge eksempler er bevaret. Visuelt kontrolleret ved 390/1440 px; kontrol ved 320, 390, 768, 1024 og 1440 px fandt ingen vandret overflow eller JavaScript-fejl. HTML/CSS/JS-kontrollen består.
+
 ## 14. december: webapp-mockups, scroll, metadata og intro-demo
 
 Tobias bad om mindre zoom på VoksenCraps desktop-skærmbilleder, diskrete scroll-animationer, individuelle metadata samt SEO/GEO. Codex læste den eksisterende kode, Git-status, Figma-desktop/mobil og style tile. Mobilvisningen af app-billederne er bevaret. Fra 64rem får de tre app-skærme 610 px høje flader med smallere, proportionelle mobilrammer. Det viser langt mere af designet end tidligere full-width cover-beskæring.

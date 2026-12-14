@@ -557,6 +557,45 @@ p + p {
 .webapp-preview {
   display: contents;
 }
+.voksencrap-gallery {
+  --gallery-background: #e8dad0;
+}
+.film-still-preview,
+.premiere-examples {
+  padding: 1rem;
+  background: var(--gallery-background);
+  border-radius: 6px;
+}
+.voksencrap-gallery .film-still-preview img {
+  height: auto;
+  object-fit: contain;
+}
+.premiere-examples {
+  display: grid;
+  gap: 1.5rem;
+}
+.premiere-crop {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 722 / 424;
+  background: #222227;
+}
+/* Vis kun de to faktiske skærmbilleder fra dokumentsiden, uden de hvide margener. */
+.voksencrap-gallery .premiere-examples .premiere-crop img {
+  position: absolute;
+  width: 132%;
+  max-width: none;
+  height: auto;
+  max-height: none;
+  left: -16.35%;
+  top: -38.2%;
+}
+.premiere-crop--workspace {
+  aspect-ratio: 722 / 364;
+}
+.voksencrap-gallery .premiere-examples .premiere-crop--workspace img {
+  top: -217.86%;
+}
 .gallery-grid.tattoo img {
   height: auto;
   max-height: 430px;
@@ -1091,6 +1130,18 @@ p + p {
 }
 /* Billeder og video får først sidekolonner, når der er plads til læsbar tekst. */
 @media (min-width: 64rem) {
+  .film-still-preview {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 610px;
+    padding: 2rem;
+  }
+  .premiere-examples {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+    padding: 2rem;
+  }
   /* VoksenCrap: vis mere af mobilskærmene i rummelige desktop-mockups. */
   .voksencrap-gallery .webapp-preview {
     height: 610px;
@@ -1100,7 +1151,7 @@ p + p {
     padding: 2rem;
     overflow: hidden;
     border-radius: 6px;
-    background: #e8dad0;
+    background: var(--gallery-background);
   }
   .voksencrap-gallery .webapp-preview img {
     flex: none;
