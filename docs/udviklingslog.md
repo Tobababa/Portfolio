@@ -1,5 +1,9 @@
 # Udviklingslog — opdateret 14. december 2026
 
+## 15. december: egne bidrag i Tattooshop og Vibe-N
+
+Tobias bekræftede, at han bidrog til designet og kodede Vibe-N-siden, og at han var med til at udvikle Tattooshop-konceptet og skrev al koden til hjemmesiden. Bidragene står nu i de to cases og i deres strukturerede data. Formuleringerne om uafklarede roller og webversionen er fjernet fra portfolioen.
+
 ## 14. december: langsommere, tydeligere scroll-animationer
 
 Tobias oplevede, at de korte animationer lignede lag. Varigheden er derfor ændret fra 620 til 1200 ms, bevægelsen fra 10–14 til 38–44 px og kurven til en blød ease-out. Fade går fortsat hele vejen fra 0 til 1. Startpausen er 120 ms, og forskydningen mellem projektkort og sideordnede galleri-/tekstfelter er 200 ms. Ingen kamera-, billed- eller layoutsider er ændret.

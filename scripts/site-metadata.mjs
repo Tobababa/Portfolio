@@ -15,7 +15,7 @@ export const pages = [
     file: "projekter.html",
     title: "Projekter | Tobias Alstrup",
     description:
-      "Se Tobias Alstrups projekter: VoksenCrap med film og en webapp, Tattooshop med research og webdesign samt Vibe-N som mobil Figma-prototype.",
+      "Se Tobias Alstrups projekter: VoksenCrap med film og en webapp, Tattooshop med research og webdesign samt den mobile kulturguide Vibe-N.",
     image: "projekter",
     imageAlt:
       "Et udsnit af Tattooshops hjemmesidedesign med inspiration, galleri og booking.",
@@ -41,9 +41,9 @@ export const pages = [
     file: "vibe-n.html",
     title: "Vibe-N | Tobias Alstrup",
     description:
-      "Vibe-N er en mobil Figma-prototype med kulturtilbud til unge i Nykøbing Falster. Se appdesign, navigation og læring i Tobias Alstrups portfolio.",
+      "Vibe-N er en mobil kulturguide for unge i Nykøbing Falster. Se, hvordan Tobias Alstrup bidrog til designet og kodede siden.",
     image: "vibe-n",
-    imageAlt: "Vibe-N-prototypens forside med lokale kulturtilbud.",
+    imageAlt: "Vibe-Ns forside med lokale kulturtilbud.",
   },
   {
     file: "om-mig.html",
@@ -116,9 +116,9 @@ export function metadata(page, base) {
     "voksencrap.html":
       "Gruppeprojekt med korte how-to-film og en webapp til unge, der er flyttet hjemmefra. Tobias Alstrup stod for klipning, lyd og effekter; koncept, storyboard og optagelser var fælles.",
     "tattooshop.html":
-      "Gruppeprojekt med research, personaer og hjemmesidedesign til en tatovør i Nykøbing Falster. Tobias Alstrups præcise individuelle bidrag og den endelige webversion skal bekræftes.",
+      "Gruppeprojekt med research, personaer og en hjemmeside til en tatovør i Nykøbing Falster. Tobias Alstrup var med til at udvikle konceptet og skrev al koden til hjemmesiden.",
     "vibe-n.html":
-      "Gruppeprojekt: en mobil Figma-prototype, der samler kulturtilbud til unge i Nykøbing Falster. Tobias Alstrups præcise individuelle bidrag skal bekræftes.",
+      "Gruppeprojekt om en mobil kulturguide for unge i Nykøbing Falster. Tobias Alstrup var med til at designe siden og stod for at kode den.",
   };
   const webPage = {
     "@type":

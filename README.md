@@ -89,7 +89,6 @@ Three.js **0.170.0** er fastlåst og kopieret lokalt med GLTFLoader og BufferGeo
 
 ## Åbent før endelig aflevering
 
-- Præcist individuelt bidrag i Tattooshop og Vibe-N samt Tattooshops endelige leverance. Tre kort er vist; eget-bidrag-kravet er endnu ikke afklaret for alle tre.
 - Faktisk brugertest med relevant modtager, observationer og mindst én dokumenteret ændring efter testen.
 - Undertekster eller en gennemgået transskription til væsentlig tale i videoerne. Der er ikke opdigtet undertekster.
 - Eget portræt, hvis silhuetten skal udskiftes. Silhuetten er dit eget eksisterende materiale.

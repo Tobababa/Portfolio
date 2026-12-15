@@ -51,7 +51,6 @@ Projekt: `C:/Software/dev/Portfolio`.
 
 ## Stadig åbent før aflevering
 
-1. Præcis egen indsats i Tattooshop og Vibe-N samt Tattooshops endelige leverance skal bekræftes. De tre cases er vist, men treprojektkravet kan ikke erklæres afklaret endnu.
 2. Rigtig brugertest med relevant modtager, faktiske observationer og mindst én ændring ud fra testen.
 3. Undertekster/transskription til væsentlig tale, modellicens og eventuelt eget portræt.
 4. Upload til eget webhotel, offentligt portfoliolink og efterfølgende kontrol af links, medier og mobilvisning uden login.
