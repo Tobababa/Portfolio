@@ -66,7 +66,7 @@ De eksporterede Figma-billeder er små i originalen, især de lange mobilskærme
 
 ## Ekstern video
 
-- [Demoreel](https://youtu.be/nTkYLKf66M8): alternativ til den lokale native video.
+- [Aktuel demoreel](https://youtu.be/-QDLj2tueUM): indlejret på forsiden med et direkte YouTube-link som alternativ. Den tidligere lokale MP4 er bevaret.
 - [VoksenCrap reklamefilm](https://www.youtube.com/watch?v=ZZOPhWx0slg): bruges på forside og hovedcase.
 - [Prep din opvasker](https://www.youtube.com/watch?v=VbH7K8m9RRc): kun på VoksenCrap-casen.
 

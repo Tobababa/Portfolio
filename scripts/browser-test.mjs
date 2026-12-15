@@ -104,40 +104,20 @@ try {
     });
   }
   await page.goto(base + "/");
-  assert.equal(await page.locator("iframe.video-embed").count(), 0);
+  const reel = page.locator("#demoreel-heading + .film-layout");
+  const embed = reel.locator('iframe[title="Tobias Alstrups demoreel"]');
   assert.equal(
-    await page.locator('a[href*="youtube"], a[href*="youtu.be"]').count(),
-    0,
+    await embed.getAttribute("src"),
+    "https://www.youtube-nocookie.com/embed/-QDLj2tueUM?playsinline=1",
   );
-  const video = page.locator("video[controls]");
-  await video.evaluate(
-    (v) =>
-      new Promise((resolve, reject) => {
-        if (v.readyState >= 1) return resolve();
-        v.addEventListener("loadedmetadata", resolve, { once: true });
-        v.addEventListener("error", reject, { once: true });
-      }),
+  assert.equal(await embed.getAttribute("loading"), "lazy");
+  assert.equal(
+    await reel
+      .getByRole("link", { name: /demoreelen på YouTube/ })
+      .getAttribute("href"),
+    "https://youtu.be/-QDLj2tueUM",
   );
-  report.media = await video.evaluate((v) => ({
-    duration: v.duration,
-    width: v.videoWidth,
-    height: v.videoHeight,
-    controls: v.controls,
-    autoplay: v.autoplay,
-  }));
-  await video.evaluate(async (v) => {
-    await v.play();
-  });
-  await page.waitForTimeout(300);
-  assert.equal(await video.evaluate((v) => v.paused), false);
-  await video.evaluate((v) => {
-    v.pause();
-    v.currentTime = 20;
-  });
-  await page.waitForTimeout(200);
-  assert.ok((await video.evaluate((v) => v.currentTime)) >= 19.9);
-  report.media.playPauseSeek = true;
-  assert.ok(report.media.duration > 44 && report.media.duration < 46);
+  report.media = { demoreelEmbed: await embed.getAttribute("src") };
   await page.goto(base + "/voksencrap.html");
   assert.equal(await page.locator("iframe.video-embed").count(), 2);
   await page.goto(base + "/om-mig.html");

@@ -1,5 +1,9 @@
 # Udviklingslog — opdateret 14. december 2026
 
+## 15. december – ny demoreel
+
+Forsiden bruger den nye YouTube-version fra Tobias. Videoen indlæses i en afspiller på siden, og det direkte YouTube-link giver en ekstra vej til videoen. Den tidligere MP4 er bevaret som kilde.
+
 ## 15. december: egne bidrag i Tattooshop og Vibe-N
 
 Tobias bekræftede, at han bidrog til designet og kodede Vibe-N-siden, og at han var med til at udvikle Tattooshop-konceptet og skrev al koden til hjemmesiden. Bidragene står nu i de to cases og i deres strukturerede data. Formuleringerne om uafklarede roller og webversionen er fjernet fra portfolioen.

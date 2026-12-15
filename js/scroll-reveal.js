@@ -5,7 +5,7 @@
 
   const candidates = [
     ...document.querySelectorAll(
-      "main h1, main h2, main h3, main p, .project-card, .case-gallery figure, .film-layout > video, .case-mockups, .portrait",
+      "main h1, main h2, main h3, main p, .project-card, .case-gallery figure, .film-layout > .video-embed, .case-mockups, .portrait",
     ),
   ].filter((element) => {
     if (element.closest(".hero")) return false;

@@ -26,9 +26,9 @@ Browsertesten forudsætter, at den lokale server kører, og at Google Chrome er 
 
 ## Upload til webhotel
 
-Der er ingen nødvendig build. `npm run package` kopierer de syv HTML-filer og mapperne `css/`, `js/` og `assets/` til `dist/`. Upload **indholdet** af den mappe samlet til dit webhotel, enten i roden eller en undermappe. Bevar mappestrukturen og små/store bogstaver. Upload ikke `.git/`, `node_modules/`, `tmp/`, `.idea/` eller de oprindelige kildemedier. 3D, fonts og styles leveres lokalt. Casefilmene indlejres fra YouTube, mens demoreelen ligger lokalt. Webhotellet kræver hverken Node eller PHP.
+Der er ingen nødvendig build. `npm run package` kopierer de syv HTML-filer og mapperne `css/`, `js/` og `assets/` til `dist/`. Upload **indholdet** af den mappe samlet til dit webhotel, enten i roden eller en undermappe. Bevar mappestrukturen og små/store bogstaver. Upload ikke `.git/`, `node_modules/`, `tmp/`, `.idea/` eller de oprindelige kildemedier. 3D, fonts og styles leveres lokalt. Casefilmene og den aktuelle demoreel indlejres fra YouTube. Webhotellet kræver hverken Node eller PHP.
 
-Kontrollér efter upload, at serveren leverer `.js` som JavaScript, `.glb` som binær model og `.mp4` som video. HTTP Range-forespørgsler til MP4 skal understøttes, så man kan søge i reelen. Test både forsiden og et direkte caselink uden login. Ingen publicering eller push er udført i denne arbejdsgang.
+Kontrollér efter upload, at serveren leverer `.js` som JavaScript, `.glb` som binær model og `.mp4` som video. Kontrollér også, at den indlejrede demoreel kan afspilles på forsiden. Test både forsiden og et direkte caselink uden login. Ingen publicering eller push er udført i denne arbejdsgang.
 
 ## Filstruktur
 
@@ -76,7 +76,7 @@ Mens overlayet er åbent, er indholdet `inert`, og Tab holdes på spring-over-li
 
 ## Medier, afhængigheder og licenser
 
-Originalerne i Downloads er bevaret. Heroen er en særskilt 560 × 314 H.264-webudgave af dit GIF-loop: ca. 1,55 MB, uden lyd. Demoreelen er en særskilt 1920 × 1080 H.264/AAC-webudgave: 44,842 sekunder, ca. 37,44 MB, original lyd bevaret. Den hentes med `preload="metadata"`, afspilles efter brugerhandling og har native kontroller. De to casefilm afspilles i indlejrede YouTube-afspillere på hjemmesiden med titler og fuldskærm. Ingen automatisk afspilning med lyd. Fraklip er ikke med i casegalleriet.
+Originalerne i Downloads er bevaret. Heroen er en særskilt 560 × 314 H.264-webudgave af dit GIF-loop: ca. 1,55 MB, uden lyd. Den aktuelle demoreel er indlejret fra YouTube og afspilles efter brugerhandling. Den tidligere lokale MP4 er bevaret i projektet. De to casefilm afspilles i indlejrede YouTube-afspillere på hjemmesiden med titler og fuldskærm. Ingen automatisk afspilning med lyd. Fraklip er ikke med i casegalleriet.
 
 Webudgaverne kan genskabes med FFmpeg (originalerne er ikke i repoet):
 
